@@ -2,8 +2,8 @@
 import type { ProjectTracker } from "../lib/project-status";
 export const projectTracker: ProjectTracker = {
   schemaVersion: 1,
-  revision: 73,
-  updatedAt: "2026-10-23",
+  revision: 74,
+  updatedAt: "2026-11-05",
   scope:
     "Required first-release work. Optional future ideas are excluded from percentages.",
   release: {
@@ -103,7 +103,7 @@ export const projectTracker: ProjectTracker = {
           title: "Prepare private phone review access for five teammates",
           status: "in_progress",
           evidence:
-            "Phone sample history and isolated twelve-player practice released; five approved reviewers have ongoing One-time PIN access. The saved policy was reopened and verified on October 10 with the existing preview association and 24-hour sessions. Owner confirmed review history and practice scoring passed on phone on October 10; Will confirmed October 12 that the separate reviewer test login on his phone displays sample players and switches seasons. Will then confirmed a synthetic practice plate appearance was recorded and visible in the scorebook. In response to the reload check, Will provided a screenshot showing the recorded synthetic hit still in the scorebook. Owner-controlled reviewer test login, sample history, scoring and reload persistence passed; the five teammates individual results remain pending.",
+            "Phone sample history and isolated twelve-player practice released; five approved reviewers have ongoing One-time PIN access. The saved policy was reopened and verified on October 10 with the existing preview association and 24-hour sessions. Owner confirmed review history and practice scoring passed on phone on October 10; Will confirmed October 12 that the separate reviewer test login on his phone displays sample players and switches seasons. Will then confirmed a synthetic practice plate appearance was recorded and visible in the scorebook. In response to the reload check, Will provided a screenshot showing the recorded synthetic hit still in the scorebook. Owner-controlled reviewer test login, sample history, scoring and reload persistence passed; the owner reported on November 5 that two teammates received Cloudflare login codes and entered the preview after their addresses were approved. Their separate phone history, practice scoring and reload checks remain unverified.",
           next: "Resolve Morgan's reported login-code delivery failure; the owner did not report that failure. Saved reviewer policy reverified October 11. This reviewer acceptance issue does not block unrelated implementation. Each reviewer verifies email-code sign-in, sample history and scoring persistence after reload on their phone.",
           kind: "work",
         },
@@ -114,8 +114,8 @@ export const projectTracker: ProjectTracker = {
             "Brand account emails and resolve reviewer code-email appearance",
           status: "in_progress",
           evidence:
-            "Password recovery released as db931cf to the protected preview. Synthetic validation, TypeScript, Worker build and local phone-width browser checks pass. Will confirmed the link is visible, supplied a branded reset email screenshot (delivered to Junk), added the allowed recovery callback and saved the hosted Site URL after an initial localhost redirect. A fresh link opened Choose a new password; Will confirmed password change and subsequent sign-in to the clubhouse with the new password October 12. This is owner-reported live acceptance; inbox placement and separate email appearance acceptance remain open.",
-          next: "Will confirmed all six branded Supabase account templates saved October 12. Reset template preview and actual received appearance accepted; other five templates need live delivery/flow checks where supported. Owner inbox delivery passed after a safe-sender addition; message authentication passed, but general reviewer inbox placement remains open. Public hosting of the locked logo and acceptable Cloudflare code-email appearance remain separate decisions. Publish local acceptance/template work only after new approval.",
+            "Password recovery released as db931cf to the protected preview. Synthetic validation, TypeScript, Worker build and local phone-width browser checks pass. Will confirmed the link is visible, supplied a branded reset email screenshot (delivered to Junk), added the allowed recovery callback and saved the hosted Site URL after an initial localhost redirect. A fresh link opened Choose a new password; Will confirmed password change and subsequent sign-in to the clubhouse with the new password October 12. On November 5 the owner also confirmed successful signup confirmation and sign-in for himself and two teammates, and Cloudflare code receipt and preview entry for those two teammates. This is owner-reported live acceptance for these flows and participants.",
+          next: "Will confirmed all six branded Supabase account templates saved October 12. Reset template preview and actual received appearance accepted; Signup confirmation is accepted. Four other templates have no recorded live checks; test only where the app supports the flow. Owner inbox delivery passed after a safe-sender addition; message authentication passed, but general reviewer inbox placement remains open. Public hosting of the locked logo and acceptable Cloudflare code-email appearance remain separate decisions. Publish local acceptance/template work only after new approval.",
           kind: "work",
         },
         {
