@@ -2,14 +2,17 @@
 import type { ProjectTracker } from "../lib/project-status";
 export const projectTracker: ProjectTracker = {
   schemaVersion: 1,
-  revision: 88,
-  updatedAt: "2026-11-05",
+  revision: 91,
+  updatedAt: "2026-11-08",
   scope:
     "Required first-release work. Optional future ideas are excluded from percentages.",
   release: {
-    commit: "c44bc38",
-    label: "Scorer opt-in list deployed; private replies migration verified",
+    commit: "028bd94",
+    label: "Protected pilot used for one play · public launch NO-GO",
     status:
+      "November 8 owner report (AMBER). Diamond Alibi was used for one play in the November 7 tournament before rain stopped play. The serving version, exactly-once scoring after reload and next-game continuation remain unverified. " +
+      "November 6 checkpoint (AMBER). GitHub main 028bd94 passed validation and PR #78 reports Worker 1f396086-9c41-4a0f-aff5-0eb5b56d681d. The owner saw the Clubhouse Extras menu link. Exact serving version, traffic share and hosted preference saves remain open. November 7 scoring pilot is conditional on confirming the serving build and passing the signed-in iPhone save, reload and tournament continuation preflight with one designated scorer and the announcer off. Public launch remains held for required hosted acceptance, recovery, capacity, support and owner approval. See RELEASE-READINESS.md for the decision and receipts. " +
+      "Earlier release checkpoints follow. " +
       "November 5 checkpoint (AMBER). PR #74 deployed from c44bc38 after exact-main CI passed. Cloudflare reported Worker cf0d2663-536c-4972-9ca3-4f4abd6b0e5f. Current traffic percentage remains unverified. Owner authorized #65's private-replies release and live migration. Source 20261105134519 is recorded as hosted migration 20261105230752; columns, validated constraint, RLS, service-only function and absent-record behavior verified. Exact candidate, main CI and Worker evidence are recorded in #65. Owner phone acceptance remains open. " +
       "Previous release checkpoints follow. " +
       "November 5 checkpoint (AMBER). #52 H5 deployed from ff64f0d with 100% traffic observed at release. The owner lifted #61's hold at 09:23 CT. #61 main CI and production build passed. GitHub main 2b0acbf (#73) passed validation and production build 212c3d22, which reported Worker 544bf300-274e-44a5-8078-9ee62eb63602. Current traffic percentage remains unverified. Owner phone checks passed for A2, A4 navigation/Send, and both #72 drafts. Game 3 retained tournament date, fence HR limit and next batter; the expanded Band checkbox showed the player's assignment, prefilled from saved state. Conditional scoring-only pilot with announcer off. Cross-device, microphone and in-app audio acceptance remain open. The current RELEASE-READINESS.md and screen handoffs link the dated evidence. #63 scorer list and #59/#66/#67 record reconciliation are in the owner-approved integration; release evidence is tracked in its PR. #65 needs separate live migration approval and verification." +
@@ -715,7 +718,8 @@ export const projectTracker: ProjectTracker = {
           group: "Live acceptance",
           title: "Complete real-client concurrency and revocation tests",
           status: "blocked",
-          evidence: "",
+          evidence:
+            "November 5 owner phone scoring and continuation checks passed on one device. Cross-device scoring and revocation remain open. The November 7 conditional pilot uses one designated scorer.",
           next: "Test two signed-in sessions, live refresh, access revocation and stale writes.",
           kind: "acceptance",
         },
@@ -830,7 +834,8 @@ export const projectTracker: ProjectTracker = {
           group: "Approval",
           title: "Approve the exact production release scope",
           status: "blocked",
-          evidence: "",
+          evidence:
+            "November 6 assessment holds the February 1, 2027 public launch target pending the required release gates. The PR #78 approval covered the protected pilot.",
           next: "No preview approval authorizes new services, broader access or production launch.",
           kind: "acceptance",
         },

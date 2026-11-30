@@ -1,0 +1,44 @@
+{
+  "record_type": "Exact-byte preservation snapshot, not an implementation or release handoff",
+  "date": "2026-11-29",
+  "source_repository": "Chappy1740/DiamondAlibi",
+  "source_branch": "main",
+  "source_full_commit": "028bd942cc54f1f468b37958448a72d12a6a9db9",
+  "preservation_branch": "codex/preserve-2026-11-29-da-main",
+  "preservation_writer": "Codex, Start shift chat 01a2275b-2191-7430-a528-94d612bdda91",
+  "authorization": "Owner: Do all of this let me know when its done. Scope: preserve listed local work, commit and push eligible source snapshots.",
+  "original_worktree_and_index": "Untouched",
+  "status": "Preserved only; product tests not run, not merged, not deployed, not owner-accepted",
+  "remaining_gates": "Original task ownership, current-main reconciliation, appropriate testing and independent review remain required before integration. All execution locks remain.",
+  "files": [
+    {
+      "path": "RELEASE-READINESS.md",
+      "sha256": "815fc65e53e09251c6b021f947f14d19da1ae17d2b36f729def43e7db41f6d6e",
+      "deleted": false
+    },
+    {
+      "path": "docs/screen-handoffs/30-project-status.md",
+      "sha256": "2d88aa1fd8ff73091b5f7a455fa89818f45dee6f91a9ef0b04ee8aa5ae448658",
+      "deleted": false
+    },
+    {
+      "path": "src/data/project-tracker.ts",
+      "sha256": "2d93be5c080d02cc5870c771a89c2084261b30b6dd1af22d7ece8d06af565f3e",
+      "deleted": false
+    }
+  ],
+  "local_only_exclusions": [
+    {
+      "reason": "generated-log-excluded",
+      "count": 1
+    },
+    {
+      "reason": "generated-typing-local-only",
+      "count": 1
+    },
+    {
+      "reason": "local-configuration-local-only",
+      "count": 2
+    }
+  ]
+}

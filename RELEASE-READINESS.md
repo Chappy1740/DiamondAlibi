@@ -1,5 +1,70 @@
 # Release readiness and recovery
 
+## November 8, 2026 — Tournament pilot outcome
+
+**AMBER.** The owner reports that Diamond Alibi was used for one play in the
+November 7 tournament before rain stopped play. This confirms tournament use.
+The serving version, whether the play saved exactly once after reload, and
+whether settings carried forward to the next game remain unverified. No
+required release check closes on this report. See the [pilot UAT receipt](https://github.com/Chappy1740/DiamondAlibi/pull/89)
+for the pre-tournament evidence.
+
+## November 6, 2026 — Tournament pilot and public launch decision
+
+**AMBER. November 7 protected tournament pilot: conditional GO for scoring with
+one designated scorer and the announcer off. February 1, 2027 public launch
+target: NO-GO on current evidence.** The tracker has 41 of 80 required checks
+complete and one of six milestones closed. The public release gate is blocked.
+
+### Verified release and owner checks
+
+- GitHub main is [`028bd942cc54f1f468b37958448a72d12a6a9db9`](https://github.com/Chappy1740/DiamondAlibi/commit/028bd942cc54f1f468b37958448a72d12a6a9db9).
+  [Main validation](https://github.com/Chappy1740/DiamondAlibi/actions/runs/42155363864)
+  passed. The [pilot release receipt](https://github.com/Chappy1740/DiamondAlibi/pull/78)
+  reports Worker `1f396086-9c41-4a0f-aff5-0eb5b56d681d`. Cloudflare Access
+  protects the hosted app. The exact serving version and traffic share have
+  no fresh provider readback. Will confirmed the Clubhouse Extras menu link
+  on November 6. Both hosted team preference saves still need a check.
+- Will's [phone scoring checks](docs/screen-handoffs/08-scorebook.md#november-5-2026--h5-and-pilot-phone-receipt)
+  passed for the per-game stat line, one-tap game navigation, official Out
+  receipt, RBI defaults, and Game 3 continuation. Cross-device scoring and
+  microphone input remain open. Will accepted the scoring-screen scrolling
+  for the pilot, and the Beverage Board layout finding is nonblocking for
+  scoring. See [#79](https://github.com/Chappy1740/DiamondAlibi/issues/79)
+  and [#77](https://github.com/Chappy1740/DiamondAlibi/issues/77).
+- Will accepted the earlier iPhone Roast Club smoke test for opt-in persistence,
+  eligible popup and in-app speech, and suppression after opt-out. External
+  speaker audio in the app and screen-reader use remain open. The serving
+  Worker was unidentified during that test. The [test receipt in draft #75](https://github.com/Chappy1740/DiamondAlibi/pull/75)
+  remains separate from main. [Private replies #65](https://github.com/Chappy1740/DiamondAlibi/pull/65)
+  shipped after the hosted migration was verified. Authenticated owner phone
+  acceptance of replies is open.
+
+### Pilot preflight and public gates
+
+- **Before first pitch**, confirm the approved serving Worker and run one
+  protected scoring smoke test on the game-day iPhone using an approved
+  synthetic game. Sign in, record one play, confirm the official receipt,
+  reload, verify the same play and totals exactly once, then open the next
+  tournament game and verify its date, fence HR limit and next batter. Keep
+  other devices read-only. Hold app scoring if access, save, reload, totals
+  or continuation fails, or if the event requires concurrent scoring.
+- Keep late HR Band changes outside pilot scoring until behavior is verified
+  against [DA-HRB-001](https://github.com/Chappy1740/DiamondAlibi/issues/76).
+  The approved rule begins activation with the next game and preserves
+  historical classification. Current hosted behavior remains unverified.
+- **Before a public GO**, close the required milestone gates. Verify two
+  authenticated clients under concurrent scoring and revocation, phone and
+  assistive use, hosted sign-in and recovery email, backup restore and
+  compatible rollback, capacity and access scope, and support ownership.
+  Resolve the open scoring-rule and mobile findings in the approved release
+  scope. Obtain owner approval and sign-off for the exact public release.
+
+Codex verified source, PRs, CI and issue records in GitHub and reviewed the
+dated owner and provider receipts. Local main was fast-forwarded to the
+verified GitHub commit before applying this status update. Earlier checkpoints
+below retain their dated scope.
+
 ## November 5, 2026 — Clubhouse Extras pilot release
 
 **AMBER.** Will approved committing, pushing, merging after validation, and

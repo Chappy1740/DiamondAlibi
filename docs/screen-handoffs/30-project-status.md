@@ -1,5 +1,33 @@
 # 30 — Project status: Screen handoff
 
+## November 8, 2026 — Tournament pilot outcome receipt
+
+**AMBER.** Owner-reported use for one play on November 7 before rain stopped
+play. The [release record](../../RELEASE-READINESS.md#november-8-2026--tournament-pilot-outcome)
+and local tracker record the outcome. The next scoring check is to verify on
+the protected iPhone that a saved play and its totals appear exactly once
+after reload and that the next game retains the date, fence HR limit and next
+batter. Full pilot acceptance remains open.
+
+## November 6, 2026 — Launch readiness checkpoint
+
+**AMBER.** November 7 is a conditional GO for the protected one-scorer pilot
+with the announcer off, after the [scoring preflight](../../RELEASE-READINESS.md#november-6-2026--tournament-pilot-and-public-launch-decision).
+The February 1, 2027 public launch target is NO-GO on current evidence. Tracker
+revision 89 records 41 of 80 required checks complete and one of six milestones
+closed. GitHub main `028bd942cc54f1f468b37958448a72d12a6a9db9` passed
+validation. The [pilot release receipt](https://github.com/Chappy1740/DiamondAlibi/pull/78)
+reports Worker `1f396086-9c41-4a0f-aff5-0eb5b56d681d` and owner confirmation
+of the Clubhouse Extras menu link. The current serving version, traffic share,
+and both hosted preference saves remain open. The release record links the
+scoring and Roast Club acceptance evidence and lists the public gates.
+
+The scope is a status-data refresh and dated record. The owner should confirm
+the serving version and pass the game-day iPhone scoring preflight before
+using the app for the tournament.
+
+## Existing screen handoff
+
 **Status:** Ready for owner brief. **Owner's requested change:** Not yet supplied.
 **Current screen only:** Project status.
 **Route/view:** `/status; /api/project-status is its data endpoint, not a separate screen`
