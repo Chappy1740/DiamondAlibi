@@ -1,5 +1,9 @@
 # 02 — Games: Screen handoff
 
+## November 3 — H2 Games brief (recorded locally; NOT authorized)
+
+UAT A4: arrival shows only League, Tournament, Add Game. Multi-team Choose team / league belongs below those options, matching Home placement/style. Smaller cards target about three per row where width allows, retaining legible text and 44px targets. Check 320px, 390px and tablet. If three per phone row cannot stay legible, stop for an owner screenshot decision. Preserve live resume/add and context/isolation. Reuse CompactGameList, GameContextPicker and PlayerDashboard; check other shared consumers. Tests: typecheck, test:browser, test:connected-scorebook, test:practice-season; add a focused layout regression. This replaces the older arrival-layout brief as intent, not current implementation.
+
 **Status:** Games layout locally reviewed; publication preparation complete. **Requested change:** Games begins with League and Tournament choices; records appear only after a choice.
 **Current screen only:** Games.
 **Route/view:** `/games`

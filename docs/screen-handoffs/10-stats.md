@@ -1,5 +1,9 @@
 # 10 — Stats: Screen handoff
 
+## November 3 — H3 Stats brief (recorded locally; NOT authorized)
+
+UAT A4: compact Stats, probably two columns on a phone, retaining every stat, formulas and scope switching. Default: remove "SO includes looking, swinging, and SOFO strikeouts." If needed for clarity, place a small note under the stats. Home gets only one-size-smaller stats text (01-home.md), no redesign. Tests: typecheck, test:browser, test:season-scoring, test:sample-seasons; sample/connected at 320–1440px. No H3 code is approved yet.
+
 **Status:** Shared BEV behavior verified; broader Stats audit remains open. **Requested change:** Keep signed BEVs and lead with the highest positive amount owed.
 **Current screen only:** Stats.
 **Route/view:** `/stats`

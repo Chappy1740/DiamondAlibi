@@ -1,5 +1,39 @@
 # Release readiness and recovery
 
+## November 3 — latest owner scope: H4 stacked draft
+
+Owner authorized starting H4 while H3 is reviewed, unless H3 blocked it. H3 did not block development: H4 draft PR #47, https://github.com/Chappy1740/DiamondAlibi/pull/47 , head 14bea97aed53b4a22ba6fb7ec738b76b8ead5efb, targets H3 branch codex/h3-home-stats-compaction at 7b52b44, so the review diff is H4 only. H3 remains draft/unmerged; reconcile/retarget H4 after an authorized H3 merge before delivery.
+
+H4 stage Tested locally: native selected names wrap by words, decorative arrow flows inside displayed text, and three rem-based small/body/large sizes apply only to existing Home/Games/Stats/Beverage content. Native controls, full names, form values, 44px targets, scoring and signed BEVs remain. Typecheck/test:browser, Chromium/WebKit Home/Stats and Games flow, Chromium scorebook and synthetic Beverage controls passed. Full exact-head Linux CI 41741351153 passed, including Chromium/WebKit shared consumers, disposable SQL, Worker build and built pages. Branch build 52af84c6-64e1-40ae-9bd1-d3a6de61ecc6 passed with no Preview URL; draft #47 remains unmerged. H4's canonical receipt is in its existing 00-WORKING-STANDARD.md and PR #47; this broader checkpoint remains local/unpushed.
+
+Current authorization still excludes H2/H5–H8, merge/deploy, migrations, hosted tests and new dependencies. H1 #45 c24a86f and H3 #46 7b52b44 retain passing full CI, with owner acceptance/release separate. No other branch or provider was changed. Continuity GREEN for scoped drafts; stop for review/next named approval.
+
+## November 3 — latest owner scope: H1 review fix and H3 draft
+
+Supersedes the earlier H1-only authorization statements below for **H3 only**. Owner relayed Claude's H1 review (no blockers; target checked by hand), requested lineup-order stat lines plus one assertion, and explicitly approved H3 Home/Stats compaction including SO-note removal as its own draft. All broader local recovery records remain unpushed.
+
+H1 draft #45 head c24a86f8a78b0e3738b1213ef219125ffcbf2aa6: batting-lineup ordering with unlisted/manual players retained; current full Linux CI 41738370723 passed. H3 separate draft #46 head 7b52b44c803528717ccd2e368206f72e2b308526, independently based on main c19132d: smaller Home numbers, two-column Stats, requested shared SO-note removal, no formula/scope changes. Local typecheck, browser, season/sample tests and Chromium/WebKit Home/Stats passed. Exact-head H3 full Linux CI 41739334282 passed, including Chromium/WebKit Home/shared scorebook consumers, disposable SQL, Worker packaging and built pages. Cloudflare branch build 3b15ef77-91ff-476b-a90d-5ce4af2a761b passed with no Preview URL; no deployment.
+
+Current scope excludes merge/deploy, migrations, hosted tests, dependencies, H2 and H4–H8. H1 and H3 stage Tested locally; no owner/phone acceptance implied. H3 receipts are in its own 01-home.md and 10-stats.md. No other agent's branch changed. Continuity GREEN for these scoped drafts; stop for review and a named next item. Full original Batch 2/C–F acceptance remains separate.
+
+## November 3, 2026 — recovery reconciled; H1-only authorization (LOCAL, NOT PUBLISHED)
+
+Owner supplied Claude's UAT Run 1 H1–H8 briefs after recovery. A1/A3 are reported laptop passes; A2/A4 failed. Exact scopes are transcribed into the existing matching screen handoffs and 00-WORKING-STANDARD.md. Full Batch 2/C–F scripts remain unavailable; Batch 2 stays on hold until H5 is built. Retest A2 and A4, then the original scoring session. No pilot go/no-go or acceptance is established here.
+
+Current main was freshly verified as c19132d27d8656a3e92fa8d61cbbd1e742ba521a. Its GitHub validation run 41574208270 passed. PR #42's later receipt supersedes older pending-notification language: matching Worker 02bdcb3a-f4e6-439a-94d7-d356c2bc5350 was reported at 100% traffic and the owner confirmed the single approved alert arrived in Junk. This is recovered release/owner evidence, not a new provider observation or mail test. New-host password recovery and broader two-client/phone/capacity acceptance remain open. Existing working standard records accepted unchanged-save/Solo restoration; do not repeat those based on stale tracker history.
+
+Exact current approval: local-only documentation reconciliation (no push), plus H1 per-game PA/H/HR/RBI/R/OBP on Game details on codex/h1-game-stat-line as a **draft PR**, including its 09-game-details receipt. Broader records remain uncommitted/unpushed in that isolated local worktree. H2–H8, merge, deployment, migrations, hosted tests and new dependencies are excluded. The H1 draft is the sole authorized publication; no automatic main release is authorized.
+
+Superseding November 3 owner decision: **funny labels ARE wanted** as H5's final optional item (13 exact static clean labels and three visible group headings recorded in 08-scorebook.md). Cut them first if H5 runs late. This supersedes the no-subtitles statement in draft PR #43; H5 itself is not approved. Personalized Roast Club names, popups, consent migration and audio remain deferred until after November 7. Local PR #43 document copies are corrected, but its remote branch/body/files remain unchanged under the no-push boundary. Do not merge #43.
+
+Reuse discrepancy: BB/SF/ROE already exist; reconcile H6's real Beverage/version/enforcement delta rather than recreating them. Historical HBP and saved-game calculations remain intact. H5 server restrictions require a stop and separate versioned approval if current rules permit prohibited counts. H7 permission/Bands/numbering semantics still need confirmation. H6/H7 hosted migration and rollback-only checks need named approvals; fallback workarounds require written owner acceptance in original UAT F10. Neither fallback is automatically adopted.
+
+Suggested order remains H1, H3, H4, H2, H5; H6/H7 decision by Wednesday; H8 last if time allows. This is planning only. Source records: 00/01/02/08/09/10/11 handoffs and tracker change log. Separate Claude draft PR #44 records repo-only UAT sharing; do not edit or publish that agent's branch. No login/token/access expansion, new UAT site, hosted write or migration is implied.
+
+Continuity GREEN for authorized H1; H2–H8 on hold. Stop after the H1 draft and request named next-scope approval. Older entries below are historical and do not override this approval.
+
+H1 publication receipt: draft PR #45, https://github.com/Chappy1740/DiamondAlibi/pull/45 , exact head 228489f6c9d9c6ec935921d09cb8c4cbc55d691d. GitHub readback confirms exactly the four H1 files and matching handoff. Codex local typecheck, scoreboard, connected-scoring, disposable connected-scorebook, full Chromium and focused H1 WebKit passed. Full local WebKit typed-entry timeout also reproduces with both baseline test/component; no voice fix is authorized or included. Exact-head full Linux CI run 41736845559 passed, including full Chromium/WebKit scorebook suites, Worker packaging and built-page checks. Cloudflare branch build ff636090-bd1b-4c79-bc0e-e6f9febcdff6 also reports success, with no Preview URL; neither receipt is deployment. H1 stage Tested locally, not owner-accepted/merged/deployed. This broader release-record update remains local only.
+
 ## November 2 continuation — notification draft refreshed
 
 Current main is `5964cd83f5f4208bad30efbee04f0b883b83e2e2` (PR #41),

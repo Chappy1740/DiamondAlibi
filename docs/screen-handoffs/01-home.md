@@ -1,5 +1,9 @@
 # 01 — Home: Screen handoff
 
+## November 3 — H3 Home brief (recorded locally; NOT authorized)
+
+UAT A4: Home otherwise looks good. Shrink only its stats text one size; do not redesign Home. Reuse PlayerDashboard's tiles and preserve every statistic, formula and context. Stats-side H3 is in 10-stats.md. Remove the shared SO explanatory note by default; if needed, move it below the statistics as a small note. Tests: typecheck, test:browser, test:season-scoring, test:sample-seasons; sample/connected states at 320–1440px. Suggested after H1, subject to fresh owner approval.
+
 **Current status (October 27):** Home viewport-fit refinement locally verified and owner reviewed; owner has now authorized its protected-preview release together with the full-roster picker fix. Release is in progress. **Current owner request:** "the home page should not scroll, everthing should fit on the screen".
 **Current screen only:** Home.
 **Route/view:** `/`

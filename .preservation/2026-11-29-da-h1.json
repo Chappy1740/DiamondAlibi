@@ -1,0 +1,56 @@
+{
+  "record_type": "Exact-byte preservation snapshot, not an implementation or release handoff",
+  "date": "2026-11-29",
+  "source_repository": "Chappy1740/DiamondAlibi",
+  "source_branch": "codex/h1-game-stat-line",
+  "source_full_commit": "c24a86f8a78b0e3738b1213ef219125ffcbf2aa6",
+  "preservation_branch": "codex/preserve-2026-11-29-da-h1",
+  "preservation_writer": "Codex, Start shift chat 01a2275b-2191-7430-a528-94d612bdda91",
+  "authorization": "Owner: Do all of this let me know when its done. Scope: preserve listed local work, commit and push eligible source snapshots.",
+  "original_worktree_and_index": "Untouched",
+  "status": "Preserved only; product tests not run, not merged, not deployed, not owner-accepted",
+  "remaining_gates": "Original task ownership, current-main reconciliation, appropriate testing and independent review remain required before integration. All execution locks remain.",
+  "files": [
+    {
+      "path": "RELEASE-READINESS.md",
+      "sha256": "e912cdce1b5ec3f2a211abeb01015d8fa1a5a73c54f6f54abc8b4cfc9ec46d8c",
+      "deleted": false
+    },
+    {
+      "path": "docs/screen-handoffs/00-WORKING-STANDARD.md",
+      "sha256": "6c8a475ee1bc7f449701d56a90664762edaf677cd1ac5e8a9362b37ba9831611",
+      "deleted": false
+    },
+    {
+      "path": "docs/screen-handoffs/01-home.md",
+      "sha256": "0ffb54090d449990cf7b6e5a0bd2b70e8e6a15f14a35616646f2c1b4c8373b91",
+      "deleted": false
+    },
+    {
+      "path": "docs/screen-handoffs/02-games.md",
+      "sha256": "bc0db1943b96a58df18d43fca6e9773f77c02b52b7551429a3ad2b8cb2e008fc",
+      "deleted": false
+    },
+    {
+      "path": "docs/screen-handoffs/08-scorebook.md",
+      "sha256": "3b6ce3d1cc35e34e4f4b8221fa6dbb96aa8c0e529f90f92690b485aee4be84d1",
+      "deleted": false
+    },
+    {
+      "path": "docs/screen-handoffs/10-stats.md",
+      "sha256": "cc0905776365ac38a4263d03b2c15addaaf19c6b099ce5df29c1678a23a44aaf",
+      "deleted": false
+    },
+    {
+      "path": "docs/screen-handoffs/11-beverage-board.md",
+      "sha256": "52dcac8f0362d1f81128c48aa4ab079346f1754a52144b2dad6a51af0f82097b",
+      "deleted": false
+    },
+    {
+      "path": "src/data/project-tracker.ts",
+      "sha256": "d0212a5b01dfb595a8f319b2ee54bf6d71783e49abf9831df59f6b42e7cf5c33",
+      "deleted": false
+    }
+  ],
+  "local_only_exclusions": []
+}

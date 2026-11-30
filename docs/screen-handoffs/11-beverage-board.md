@@ -1,5 +1,9 @@
 # 11 — Beverage Board: Screen handoff
 
+## November 3 — H8 brief (recorded locally; NOT authorized; if time allows)
+
+Match the compacted Stats appearance with a smaller Beverage statistic. When opted out, replace the large balance box with a smaller opt-in box. Display only: preserve participation, signed credits, opt-out history and creator-only management. Reuse BeverageControls and team Beverage checks. Tests: test:team-beverage, typecheck, browser opt-in/opt-out/rejoin/offline at 320–1440px. Existing Beverage Board remains required. Do not repeat previously accepted unchanged-save/Solo-restoration checks without changed behavior.
+
 **Status:** Ready for owner brief. **Owner's requested change:** Not yet supplied.
 **Current screen only:** Beverage Board.
 **Route/view:** `/beverages`

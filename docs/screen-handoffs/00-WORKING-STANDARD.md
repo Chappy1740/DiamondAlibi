@@ -1,5 +1,43 @@
 # Diamond Alibi — Screen-by-screen working standard
 
+## November 3 — latest owner scope: H4 stacked draft
+
+Owner authorized starting H4 while H3 is reviewed, unless H3 blocked it. H3 did not block development: H4 draft PR #47, https://github.com/Chappy1740/DiamondAlibi/pull/47 , head 14bea97aed53b4a22ba6fb7ec738b76b8ead5efb, targets H3 branch codex/h3-home-stats-compaction at 7b52b44, so the review diff is H4 only. H3 remains draft/unmerged; reconcile/retarget H4 after an authorized H3 merge before delivery.
+
+H4 stage Tested locally: native selected names wrap by words, decorative arrow flows inside displayed text, and three rem-based small/body/large sizes apply only to existing Home/Games/Stats/Beverage content. Native controls, full names, form values, 44px targets, scoring and signed BEVs remain. Typecheck/test:browser, Chromium/WebKit Home/Stats and Games flow, Chromium scorebook and synthetic Beverage controls passed. Full exact-head Linux CI 41741351153 passed, including Chromium/WebKit shared consumers, disposable SQL, Worker build and built pages. Branch build 52af84c6-64e1-40ae-9bd1-d3a6de61ecc6 passed with no Preview URL; draft #47 remains unmerged. H4's canonical receipt is in its existing 00-WORKING-STANDARD.md and PR #47; this broader checkpoint remains local/unpushed.
+
+Current authorization still excludes H2/H5–H8, merge/deploy, migrations, hosted tests and new dependencies. H1 #45 c24a86f and H3 #46 7b52b44 retain passing full CI, with owner acceptance/release separate. No other branch or provider was changed. Continuity GREEN for scoped drafts; stop for review/next named approval.
+
+## November 3 — latest owner scope: H1 review fix and H3 draft
+
+Supersedes the earlier H1-only authorization statements below for **H3 only**. Owner relayed Claude's H1 review (no blockers; target checked by hand), requested lineup-order stat lines plus one assertion, and explicitly approved H3 Home/Stats compaction including SO-note removal as its own draft. All broader local recovery records remain unpushed.
+
+H1 draft #45 head c24a86f8a78b0e3738b1213ef219125ffcbf2aa6: batting-lineup ordering with unlisted/manual players retained; current full Linux CI 41738370723 passed. H3 separate draft #46 head 7b52b44c803528717ccd2e368206f72e2b308526, independently based on main c19132d: smaller Home numbers, two-column Stats, requested shared SO-note removal, no formula/scope changes. Local typecheck, browser, season/sample tests and Chromium/WebKit Home/Stats passed. Exact-head H3 full Linux CI 41739334282 passed. PR #46 remains draft/unmerged; owner acceptance and next-item approval remain open.
+
+Current scope excludes merge/deploy, migrations, hosted tests, dependencies, H2 and H4–H8. H1 and H3 stage Tested locally; no owner/phone acceptance implied. H3 receipts are in its own 01-home.md and 10-stats.md. No other agent's branch changed. Continuity GREEN for these scoped drafts; stop for review and a named next item. Full original Batch 2/C–F acceptance remains separate.
+
+## November 3, 2026 — UAT Run 1 recovery and exact owner authorization (local record)
+
+Source: owner-supplied Claude handoffs, prepared from main `c19132d`. A1/A3 are reported laptop passes; A2/A4 failed. Full Batch 2 and C–F scripts/results have not been supplied; Batch 2 stays on hold until H5 changes are built. Retest A2, A4 and then the original Batch 2 scoring session. No pilot acceptance is inferred.
+
+Owner authorized local documentation reconciliation without pushing those broader records, plus **H1 alone** on `codex/h1-game-stat-line` as a draft PR with its matching receipt. H2–H8, merge, deployment, migrations, hosted tests and new dependencies are NOT authorized. Stop for a named next-scope decision after H1. One brief/branch/draft PR; no changes to another agent's branch. Claude reviews draft PRs read-only; no independent review is claimed.
+
+Suggested order: H1, H3, H4, H2, H5 before Thursday November 5; H6/H7 priority decision by Wednesday November 4, each behind separate migration/live-check gates; H8 if time allows. This order is planning only, not permission. Preserve scoring/rules/audit/isolation, signed Beverage credits, HR limits/Bands and RBI <= runs. Disposable synthetic data only. Report Implemented, Tested, Merged, Deployed or Owner-accepted distinctly; only the owner accepts.
+
+Owner intent: MLB Rule 9 with slow-pitch strikeouts never scoring a run, and ROE never earning RBI. These requirements are **not** authority to change H1 scoring/replay. H5 must stop for a separately approved/versioned rule change if existing server/parser enforcement allows prohibited counts.
+
+Brief locations in this existing pack: H1 in 09; H2 in 02; H3 in 01/10; H4 below; H5–H7 in 08; H8 in 11. Existing tracker IDs remain; no parallel task system.
+
+**Superseding owner decision:** the 13 static clean funny labels and three group headings are desired at the end of H5, first cut if H5 runs late. This supersedes PR #43's no-subtitles wording. It does not approve H5 now. Personalized names/popups/audio/consent persistence remain post-pilot Roast Club. Local copies of the existing PR #43 documents carry this correction; PR #43 itself is unchanged/unmerged because broader documentation publication is excluded.
+
+### H4 — Dropdown fit and bounded type sizes (NOT authorized)
+
+Preserve full selected names from PR #4. No hyphenated or mid-word breaks; wrap at word boundaries. Inspect DashboardSelect and its consumers. Define only small/body/large sizes in globals.css and apply to the H2/H3/H8 screens, with no app-wide font rewrite. Tests: typecheck, test:browser, long names at 320px in Chromium/WebKit. Do not change fonts across the app before the pilot.
+
+After-pilot holds: personalized Roast Club, app-wide font matching, profile photo, singular "1 runs" wording, offline scoring and App Store work. No new UAT site/login/token/Access seat is implied; Claude's separate draft PR #44 records repo-only UAT sharing and is untouched.
+
+Historical working standard follows; older source/approval/status statements retain their dated scope.
+
 Prepared October 23, 2026. These are screen work packages, not permission to change all screens.
 
 ## Working agreement

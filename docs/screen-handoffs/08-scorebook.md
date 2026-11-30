@@ -1,5 +1,70 @@
 # 08 — Live scorebook: Screen handoff
 
+## November 3 — supplied H5–H7 briefs and superseding label decision (LOCAL ONLY)
+
+H1 alone is approved now. The following preserves owner intent for later review; **H5/H6/H7 implementation, publication, migrations and hosted tests are not authorized**. Source: owner-supplied UAT Run 1 handoffs. Batch 2 stays held until H5 is built. H1 Game details placement is recorded in 09-game-details.md.
+
+### H5 — Entry flow and confirmation
+
+Order: Batter -> Result -> Runs scored -> RBI -> Send. Replace numeric Runs with 0–4 buttons like RBI; separate choices, RBI <= runs; picking RBI raises Runs if necessary. HR requires at least one run. Defaults 0/0 subject to established HR handling.
+
+Use one small outcome presentation map:
+| Result | Runs | RBI |
+|---|---|---|
+| 1B, 2B, 3B, Fence HR, ITP HR, plain Out | shown | shown |
+| DP | shown | hidden/saved 0 |
+| K Swinging, K Looking, SOFO | hidden/saved 0 | hidden/saved 0 |
+| BB, SF | shown | shown |
+| ROE | shown | hidden/never RBI |
+
+Inspect actual scoring.ts, connected RPC and named-play parser. Hidden rows alone are insufficient: reject positive strikeout runs/RBI and DP RBI. **Stop for owner approval if adding these rejections changes current scoring rules; require versioned behavior and unchanged replay of existing plays.** Do not apply these changes under H1. BB/SF/ROE already exist in current main, contrary to the original "new outcomes" premise; reconcile H6's actual delta.
+
+One Send records exactly one play; disabled while saving, stable retry identity, duplicate/uncertain/error protections retained. Typed/voice keeps its own confirmation meaning. After confirmed Send, show "This is the play that was recorded" and saved batter/result/runs/RBI for five seconds, then return to batter selection. Keep the entire roster visible after selection. Game details becomes a button.
+
+Unresolved placement decision before H5: owner also requested game stats below the current game's last Out row. Confirm whether this means a second Scorebook placement; H1 puts them only atop Game details.
+
+### H5 optional clean labels — owner decision supersedes PR #43
+
+Owner explicitly wants these static safe-for-work labels on all viewers' result buttons; they tease the batter, without player names/consent/audio/popups. First cut if H5 runs late. This is a product decision only; H5 code remains unapproved.
+
+Official codes stay visible and existing accessible names remain; label text aria-hidden. Keep Hits/Outs/Other as group aria-labels. Visible group headings: Hits = "The Ego Boosters"; Outs = "The Hall of Shame"; Other = "Participation Trophies". These replace the placeholder, reflecting the owner's latest reply.
+
+| Button | Exact clean label |
+|---|---|
+| 1B | Even a Blind Squirrel |
+| 2B | Two Bases? Alert the Media |
+| 3B | Somebody Get the Oxygen |
+| HR | The Fence Never Had a Chance |
+| ITP HR | Four Bases, Zero Breath |
+| K Swinging | All Swing, No Talent |
+| K Looking | Bat's Just for Decoration |
+| SOFO | Fouled Up Everything |
+| OUT | Sit Down, Superstar |
+| SF | Congrats, You Failed Up |
+| ROE | Defense Felt Sorry for You |
+| DP | Two Outs, One Bad Idea |
+| BB | Free Pass, Zero Effort |
+
+No OLHR button/label. Keep labels in the presentation map, on one line within existing button sizes using H4's bounded size; test 320px, shorten any still-wrapping label and tell owner. Earlier offensive drafts are excluded. Personalized Roast Club remains deferred.
+
+H5 tests: typecheck, test:rules, test:connected-scoring, test:connected-scorebook, test:scoring-service, test:practice. Cover one Send/one play, double Send, lost-signal same-ID retry, every map row, RBI > runs rejection, five-second return and 320–1440px.
+
+### H6 — BB / SF / ROE delta, versioned Beverage rules (GATED)
+
+Original brief calls these new; current main already contains these outcomes/stat treatment. Reuse and establish missing enforcement/Beverage/version/display work before proposing a migration. Preserve original/effective rules and historical replay. BB counts OBP, excludes AB; RBI only on bases-loaded walk, which the app cannot enforce because runners are not tracked (document limitation). SF excludes AB, stays in OBP denominator; runs/RBI allowed. ROE counts AB, no hit/OBP reach, runs allowed, never RBI.
+
+Owner's new-version saved Beverage defaults: BB 0, SF -1, ROE 0; positive owed, negative credit. Example: owed 3 -> 2 after SF. Display them with Saved Beverage Rules; existing games retain captured values. Rule version/live change, hosted migration and rollback-only hosted checks each need named owner approval. Disposable PostgreSQL first with reviewed function-hash guards; reuse extended-outcome migration pattern. Wednesday priority decision; if not ready Thursday, owner must accept a written workaround in original UAT F10. Do not silently remove already-supported outcomes under that stale fallback.
+
+### H7 — Reversible removal of any game (GATED)
+
+Owner wants any accidental/practice/unfinished/real League or Tournament game removable, including with plays, with typed confirmation. Recommended soft removal flag + immutable audit; never hard delete. Hide from all lists/totals, retain records and reversible Restore in a collapsed Removed games list. Confirmation types opponent or REMOVE, shows opponent/date/play count, always offers Cancel.
+
+Permission remains an **owner question**: default proposal is team creator/manager (Beverage manager), not every scorer. Membership-checked RPC, expected revision, stable command ID, immutable before/after; deny anonymous/direct writes, no RLS weakening.
+
+Trace exclusions/restoration through: player/team season/league/tournament/per-game stats, Home; signed Beverage balances using intact journals/captured rules/opt-outs/credits; HR use and first tournament Bands; game numbering/continuation/guarantees/latest date; Games and live resume. Removing contributes nothing, restoring contributes again; do not rewrite journals.
+
+Disposable SQL tests: game-with-plays hide/restore/audit, totals/BEVs, Bands/numbering, unchanged journals, stale denial, unaffected other games, isolation, non-manager denial. Chromium/WebKit typed confirmation/Cancel/keyboard/320–1440px and typecheck. Migration and hosted rollback-only execution need named approval; never use real pilot games. Wednesday priority decision with H6; fallback archive-only requires written owner acceptance in F10. Do not mistake existing season/tournament archives for per-game removal.
+
 **Current status (October 27):** PR #27's Home/full-roster release is activated. New slow-pitch hit-type work is locally verified and owner approved for publication, deployment and its database migration; release in progress. **Current owner request:** remove HBP and add doubles/triples for tracking.
 **Current screen only:** Live scorebook.
 **Route/view:** `/club/score?team=<id>&season=<id>&game=<existing-game-id>`
