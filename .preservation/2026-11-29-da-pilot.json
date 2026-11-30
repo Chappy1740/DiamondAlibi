@@ -1,0 +1,71 @@
+{
+  "record_type": "Exact-byte preservation snapshot, not an implementation or release handoff",
+  "date": "2026-11-29",
+  "source_repository": "Chappy1740/DiamondAlibi",
+  "source_branch": "codex/pilot-release-58-61-62",
+  "source_full_commit": "0d282bf60622dcd01948b5ef1a9a539bc4f26e77",
+  "preservation_branch": "codex/preserve-2026-11-29-da-pilot",
+  "preservation_writer": "Codex, Start shift chat 01a2275b-2191-7430-a528-94d612bdda91",
+  "authorization": "Owner: Do all of this let me know when its done. Scope: preserve listed local work, commit and push eligible source snapshots.",
+  "original_worktree_and_index": "Untouched",
+  "status": "Preserved only; product tests not run, not merged, not deployed, not owner-accepted",
+  "remaining_gates": "Original task ownership, current-main reconciliation, appropriate testing and independent review remain required before integration. All execution locks remain.",
+  "files": [
+    {
+      "path": "RELEASE-READINESS.md",
+      "sha256": "3f770e012565e3072cc6450393260c3421116a2304869828a58851768f8d133c",
+      "deleted": false
+    },
+    {
+      "path": "docs/screen-handoffs/00-WORKING-STANDARD.md",
+      "sha256": "1675488d148b12e2742dd1d2b579ef0d0e9087ba66c9c373be313aa4c9fc0f29",
+      "deleted": false
+    },
+    {
+      "path": "docs/screen-handoffs/09-game-details.md",
+      "sha256": "a6783085acbf658f4bb0e65d24706e1e325de1210778c5a00a9ed25f13749b62",
+      "deleted": false
+    },
+    {
+      "path": "docs/screen-handoffs/31-roast-club-status.md",
+      "sha256": "acd75413988bc46c51b7d175e6b54552fd3ef5a6358aa8ab45c4ea6e2fbc0c6c",
+      "deleted": false
+    },
+    {
+      "path": "scripts/worker-release-policy.json",
+      "sha256": "0f22d5a176863157ee3ee06b300c52c68f8d8d201fa2b5dd5bd36b37adc97184",
+      "deleted": false
+    },
+    {
+      "path": "src/app/globals.css",
+      "sha256": "69097ecef6dc793daf70f4a38ebd97cbf9f7134186a8a56f994b2b799bf337d9",
+      "deleted": false
+    },
+    {
+      "path": "src/components/batting-outcome-picker.tsx",
+      "sha256": "9982c71ee71b4c181e2f5789c1ecd27900f535cbc6d2d80978c0457155c16b4d",
+      "deleted": false
+    },
+    {
+      "path": "src/components/connected-scorebook.tsx",
+      "sha256": "c6d28cc728d57d3a1c3537cc557d0530f996a6cb63c96adb05948b2130f507f5",
+      "deleted": false
+    },
+    {
+      "path": "src/components/tournament-leaderboard.tsx",
+      "sha256": "ba738755eeb82038bdadfef0060b69bb83762ccaa62e6b580e1bcbf4e705f3e2",
+      "deleted": false
+    },
+    {
+      "path": "src/data/project-tracker.ts",
+      "sha256": "aef863b7e9350f1c58aad99bccda56bde8afd99d5ce2d8066fa80b4e8a5c6a43",
+      "deleted": false
+    },
+    {
+      "path": "tests/scorebook-modes-browser.cjs",
+      "sha256": "6f12799f1ea26fe73f3efe0ddcb5c1fb1a7c8ddcef10ad135002adb8b53fc557",
+      "deleted": false
+    }
+  ],
+  "local_only_exclusions": []
+}
