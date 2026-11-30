@@ -6,6 +6,7 @@ import {
   evaluateGame,
   aggregate,
   rates,
+  roeRbiCorrectionError,
   DEFAULT_BOARD,
   type Scorebook,
   type Command,
@@ -255,4 +256,13 @@ test("score and audited correction reject RBI on reached on error", () => {
   assert.throws(() => send(b, correction), /Reached on error cannot earn RBI/);
   assert.equal(JSON.stringify(b), before);
   assert.equal(aggregate(send(b, { ...correction, rbi: 0 }), "Overall").a.RBI, 0);
+});
+
+test("correction form explains ROE RBI and changes nothing itself", () => {
+  // Legacy ROE play whose stored RBI is still positive, including a void.
+  assert.match(roeRbiCorrectionError("ROE", 1), /Set RBI to 0/);
+  // RBI-bearing hit corrected to ROE without zeroing RBI.
+  assert.match(roeRbiCorrectionError("ROE", 2), /cannot earn RBI/);
+  assert.equal(roeRbiCorrectionError("ROE", 0), "");
+  assert.equal(roeRbiCorrectionError("Hit", 2), "");
 });

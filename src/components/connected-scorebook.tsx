@@ -25,6 +25,7 @@ import {
   DEFAULT_BOARD,
   emptyTotals,
   rates,
+  roeRbiCorrectionError,
   type Outcome,
   type Scope,
 } from "@/lib/scoring";
@@ -111,6 +112,7 @@ export function ConnectedScorebook({
   const [playerSearch, setPlayerSearch] = useState("");
   const [firstBand, setFirstBand] = useState<boolean | null>(null);
   const [entryError, setEntryError] = useState("");
+  const [correctionError, setCorrectionError] = useState({ id: "", text: "" });
   const countsEdited = useRef(false);
   const [confirmedPlays, setConfirmedPlays] = useState(0);
   const [outcomeChosen, setOutcomeChosen] = useState(false);
@@ -653,6 +655,12 @@ export function ConnectedScorebook({
     row: ScoreRow,
   ) {
     const form = formData(event);
+    const text = roeRbiCorrectionError(
+      String(form.get("outcome")),
+      Number(form.get("rbi")),
+    );
+    setCorrectionError({ id: row.id, text });
+    if (text) return;
     void save(
       gameRequest(g, {
         type: "correct",
@@ -1049,6 +1057,11 @@ export function ConnectedScorebook({
                         Correction reason
                         <input name="reason" maxLength={200} required />
                       </label>
+                      {correctionError.id === row.id && correctionError.text && (
+                        <p className="entry-error" role="alert">
+                          {correctionError.text}
+                        </p>
+                      )}
                       <button className="button secondary">
                         Save correction
                       </button>

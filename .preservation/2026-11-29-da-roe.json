@@ -1,0 +1,41 @@
+{
+  "record_type": "Exact-byte preservation snapshot, not an implementation or release handoff",
+  "date": "2026-11-29",
+  "source_repository": "Chappy1740/DiamondAlibi",
+  "source_branch": "claude/roe-rbi-f1-feedback",
+  "source_full_commit": "a1f648db3828762a0649bc15bf9e3d4d347d41ca",
+  "preservation_branch": "codex/preserve-2026-11-29-da-roe",
+  "preservation_writer": "Codex, Start shift chat 01a2275b-2191-7430-a528-94d612bdda91",
+  "authorization": "Owner: Do all of this let me know when its done. Scope: preserve listed local work, commit and push eligible source snapshots.",
+  "original_worktree_and_index": "Untouched",
+  "status": "Preserved only; product tests not run, not merged, not deployed, not owner-accepted",
+  "remaining_gates": "Original task ownership, current-main reconciliation, appropriate testing and independent review remain required before integration. All execution locks remain.",
+  "files": [
+    {
+      "path": "src/app/globals.css",
+      "sha256": "243726d8340c4b8b7690783cbc90c822cad44d0e0f24a1fa5f384f761b57bfb1",
+      "deleted": false
+    },
+    {
+      "path": "src/components/connected-scorebook.tsx",
+      "sha256": "18701088a7739b3fce8091a345305ee96f7b8249fbdbd2b0189a2071e2dade7f",
+      "deleted": false
+    },
+    {
+      "path": "src/lib/scoring.ts",
+      "sha256": "12f4aa0480c7cc8c59cd522ad8fbc5744dd81013276a2af94fe6b1fabaf22785",
+      "deleted": false
+    },
+    {
+      "path": "tests/connected-scorebook-browser.cjs",
+      "sha256": "b56d1564a463b777a5a15b6f85f8efb6b3559c63325b301ba232f18faf56238f",
+      "deleted": false
+    },
+    {
+      "path": "tests/scoring.test.ts",
+      "sha256": "766533287f63d4c75867b070a6be0223934afa486fee907d1dd633091fd8fc89",
+      "deleted": false
+    }
+  ],
+  "local_only_exclusions": []
+}

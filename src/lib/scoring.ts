@@ -218,6 +218,11 @@ function validatePlay(
   if (outcome === "Fence HR" || outcome === "ITP HR")
     insist(runs >= 1, "A home run must score at least one run.");
 }
+// Form-side wording for the write guard above: the scorer zeroes RBI, never the form.
+export const roeRbiCorrectionError = (outcome: string, rbi: number) =>
+  outcome === "ROE" && rbi > 0
+    ? "Reached on error cannot earn RBI. Set RBI to 0, then save the correction."
+    : "";
 export function createScorebook(input: {
   teamId: string;
   seasonId: string;

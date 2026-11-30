@@ -894,6 +894,21 @@ const id = (n) => `00000000-0000-4000-8000-${String(n).padStart(12, "0")}`;
     assert.equal((await load()).data.snapshot.games[0].game.team_runs, 9);
     await page.getByText('Synthetic Alex · Out',{exact:true}).click();
     await page.getByText('Over-limit fence home run — scored as an out. No runs or RBI credited. Correction fields retain the original entry.',{exact:true}).waitFor();
+    // F1: an RBI-bearing play corrected to ROE is explained, not sent or silently zeroed.
+    const beforeRoe = JSON.stringify((await load()).data.snapshot.games[0].evaluation.rows);
+    await page
+      .getByLabel("Correct outcome", { exact: true })
+      .selectOption("ROE");
+    assert.equal(await page.getByLabel("Correct RBI", { exact: true }).inputValue(), "1");
+    await page
+      .getByLabel("Correction reason", { exact: true })
+      .fill("Synthetic ROE correction");
+    await page
+      .getByRole("button", { name: "Save correction", exact: true })
+      .click();
+    await page.getByRole("alert").filter({ hasText: "Reached on error cannot earn RBI. Set RBI to 0, then save the correction." }).waitFor();
+    assert.equal(await page.getByLabel("Correct RBI", { exact: true }).inputValue(), "1");
+    assert.equal(JSON.stringify((await load()).data.snapshot.games[0].evaluation.rows), beforeRoe);
     await page
       .getByLabel("Correct outcome", { exact: true })
       .selectOption("Hit");
