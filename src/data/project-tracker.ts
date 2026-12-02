@@ -2,14 +2,15 @@
 import type { ProjectTracker } from "../lib/project-status";
 export const projectTracker: ProjectTracker = {
   schemaVersion: 1,
-  revision: 93,
-  updatedAt: "2026-11-13",
+  revision: 94,
+  updatedAt: "2026-12-02",
   scope:
     "Required first-release work. Optional future ideas are excluded from percentages.",
   release: {
     commit: "622b2ce",
     label: "Roast Club owner-accepted; Beverage Board fit deployed; live version verified",
     status:
+      "December 2 note (not a release change). A synthetic fixture tested separating agent access from owner merge authority; tested on the fixture only, not applied to this repository. See docs/gate-fixture-001-receipt.md. " +
       "November 13 photo removal (AMBER). Storage accepted deletion but returned cached image bytes on the next read. Fresh owner and teammate downloads passed local checks. Draft publication, Worker and teammate-photo Function release, and hosted acceptance are pending. See RELEASE-READINESS.md and docs/screen-handoffs/17-profile.md. " +
       "November 13 Home greeting (AMBER). PR #107 uses the Bio & Profile display name on Home and passed local synthetic Chromium and WebKit checks. The owner approved merge and deploy. Exact-head CI, independent review, Worker deployment, and iPhone acceptance are pending. See RELEASE-READINESS.md and docs/screen-handoffs/01-home.md. " +
       "November 6 owner acceptance (AMBER). Owner said \"#78 accepted, #65 accepted\" on 2026-11-06 at 14:33 CT: #78 Clubhouse Extras and #65 private replies are Owner-accepted after phone checks. Open: Supabase backup/PITR check, real screen-reader pass, other Bluetooth speakers. " +

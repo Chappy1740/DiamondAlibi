@@ -1,5 +1,16 @@
 # Release readiness and recovery
 
+## December 2, 2026 — Agent merge-authority fixture result
+
+**Not a Diamond Alibi release change.** A synthetic private fixture tested whether
+an agent identity can be separated from Will's merge authority. Result: **Tested
+on the fixture only.** The agent identity could push a task branch and open a PR
+but could not merge, before or after Will's approval, while Will's own merge
+stayed subject to the required `verify` check and thread resolution. Not applied
+to this repository or `eydren-governance`. The CLI, credential helper, connector
+and browser credential exclusions, auto-merge re-test and rollout approval remain
+open. Full evidence, SHAs, unknowns and cleanup: [gate-fixture-001-receipt.md](docs/gate-fixture-001-receipt.md).
+
 ## November 13, 2026 — Removed profile photo still visible
 
 **AMBER.** Supabase accepted the deletion and served cached bytes to the
