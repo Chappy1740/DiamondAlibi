@@ -1,5 +1,95 @@
 # Release readiness and recovery
 
+## December 8 — PR #117 canonical migration-source reconciliation
+
+Owner requested completing reconciliation and validation/review, with no merge.
+The already-applied ledger `20261209022811/personal_alibis` now has canonical
+source `supabase/migrations/20261209022811_personal_alibis.sql`, byte-identical
+to the approved proposal/hash. Main's prior migration tree matched its policy;
+the only added migration is this file. The resulting reviewed-policy tree is
+`079ee039aaca264941bd6a1ab82cc58d135cfa4f`. No earlier migration, release-gate
+code or unrelated pending migration is changed. Disposable SQL now tests the
+canonical source and asserts its SHA-256 and proposal equality.
+
+Fresh read-only metadata confirms the single applied ledger entry and matching
+invoker RPC bodies/forced RLS. No database application or data write was repeated.
+[Current receipt](docs/screen-handoffs/19-personal-alibis.md#december-8--migration-source-reconciliation-for-pr-117).
+Final-head validation/review and source/base/mergeability checks belong in #117
+before reporting readiness. No merge/deployment is authorized in this step;
+M3-5, M2 and physical-phone/cross-device acceptance remain open. Earlier source
+reconciliation-pending statements below are historical.
+
+## December 8 — private-alibi migration applied once
+
+Required CI [48212260167](https://github.com/Chappy1740/DiamondAlibi/actions/runs/48212260167)
+and independent review passed on `2d081a2d3e6a922f47881be152225ee8c7bc4d83`.
+The approved unchanged SQL (SHA-256
+`9e77612fecc7b1e81b5b0721837f7e741e9c002a8541bd78586af3a74d3a79cb`)
+was applied once through MCP and read back as ledger version
+**`20261209022811` / `personal_alibis`**. Do not reapply. Installed RPC body
+hashes match source; owner-only forced RLS, table/column/function grants,
+constraints and indexes are verified. Security advisors are unchanged (fourteen
+existing INFO notices, no warning/error returned).
+
+Full receipt and the source/ledger mapping are in
+[19-personal-alibis.md](docs/screen-handoffs/19-personal-alibis.md#december-8--approved-migration-applied-and-verified).
+CLI initialization is blocked by read-only home; canonical migration-source
+reconciliation remains before integration. No release fingerprint was changed.
+No hosted test-data writes, auth/access changes, merge or Worker deployment
+occurred. PR #117 stays open; no merge authority is inferred. Physical-phone,
+cross-device and native-share acceptance remain open, as do M3-5 and M2.
+Earlier approval/CI/application-pending paragraphs below are historical.
+
+### December 8 — approved dependency repair verified locally
+
+Owner approved the scoped security update and instructed validation/review,
+then application of the already-approved exact alibi SQL. Current pins are
+Next 16.4.5, glob 14.0.6, minimatch 11.0.10, Terser 5.51.3 and ws 8.23.0;
+all other direct versions and release gates remain unchanged. Audit reports
+zero vulnerabilities; typecheck, 209 units, 33 gate tests, disposable alibi SQL,
+Chromium workflow/Home/profile checks and Worker packaging pass locally.
+Fresh exact-head CI and independent review, including the unchanged SQL, are
+required before the live application. No migration or deployment has occurred.
+[Current receipt](docs/screen-handoffs/19-personal-alibis.md#december-8--security-repair-authorized-and-locally-verified).
+Prior failed-audit and pending-authorization entries below are historical.
+
+### December 8 — private-alibi approval received; required audit fails
+
+Owner approved the exact SQL linked from PR #117 for the named project, after
+validation and review. Approval persists; application has not occurred. Fresh
+metadata still shows the alibi table/RPCs absent. Required validate run
+`48210306534` on `807cf483c5bc9f83e1844eaa5a8577beb0ae8e0c` failed the
+dependency-audit step. Local audit confirms ten inherited affected package
+entries (four high/six moderate); the unchanged dependencies require a separate
+bounded security repair decision. [Current approval, exact proposed patches and
+next action](docs/screen-handoffs/19-personal-alibis.md#december-8--exact-migration-approved-validation-blocked).
+PR #117 is ready for independent review, which remains unverified. No audit,
+review, migration fingerprint or release gate was bypassed; no live write or
+deployment occurred. Prior local functional passes remain valid within their
+stated scope, and do not constitute full CI approval.
+
+## December 8, 2026 — dashboard and saved-alibi recovery
+
+Main `2877e584eebf6f2bdd44a2af380bfba9fc694494` already contains the requested
+dashboard, competition pages, profile menu and alibi editor. The fresh Cloud
+checkout is clean at that baseline; desktop working trees and current deployed
+version are UNKNOWN. Do not replay earlier redesigns or release approvals.
+
+Codex's scoped `codex/saved-alibis-readiness` draft aligns delete validation with
+SQL and extends the existing workflow to WebKit CI. Current local unit, SQL
+ownership/isolation, Chromium workflow/Home and Worker build checks pass;
+WebKit launch lacks host libraries and remains unverified locally. Final-head
+checks/review live in the draft PR; no merge/deployment has occurred in this pass.
+The owner's current implementation/commit/push/deployment authority is recorded
+in [the screen receipt](docs/screen-handoffs/19-personal-alibis.md).
+
+Read-only metadata confirms private alibi storage and both RPCs are absent in
+the named Supabase project. [The exact SQL proposal](supabase/proposals/README.md#december-8-2026--current-review-target)
+is reviewable and unchanged; live schema/auth/access and hosted synthetic tests
+still require their separate concrete approval. Do not alter another migration
+or its gate to release this work. M4-29/M4-30, M3-5 and physical-phone acceptance
+remain open. Unrelated PRs and prior acceptance records below are preserved.
+
 ## November 13, 2026 — Removed profile photo still visible
 
 **AMBER.** Supabase accepted the deletion and served cached bytes to the

@@ -1,5 +1,89 @@
 # Private saved alibis: proposed persistence
 
+**Canonical-source reconciliation:** The already-applied ledger version is now
+mirrored at `../migrations/20261209022811_personal_alibis.sql`, with the exact
+approved bytes/hash below. Its historical proposal-only header is retained for
+byte identity; the applied receipt is authoritative. The disposable SQL test
+executes that canonical file after checking its SHA-256 and proposal equality.
+The release policy includes only this verified addition to main's previous
+migration tree. No database operation was repeated. See the current PR #117
+receipt for final-head validation/review and readiness; no merge is authorized.
+
+## Applied receipt — December 8, 2026 CT
+
+The exact SQL hash below was applied **once** to the named project after required
+CI and independent review passed on `2d081a2d3e6a922f47881be152225ee8c7bc4d83`.
+The observed hosted ledger version is **`20261209022811`**, name
+`personal_alibis`. Do not apply this proposal again. RLS is enabled/forced with
+four owner-only policies; anonymous access/execute and owner reassignment are
+denied; both invoker RPC bodies match the approved source. Columns, constraints,
+indexes and grants were read back. Security advisors match the pre-change
+baseline. [Full receipt](../../docs/screen-handoffs/19-personal-alibis.md#december-8--approved-migration-applied-and-verified).
+
+The CLI could not initialize in the read-only home, so the provider-assigned
+ledger version and this exact source hash are the mapping; no local migration
+timestamp was invented. Canonical source reconciliation remains before reviewed
+integration, without changing unrelated migration fingerprints. No merge,
+production Worker deployment or hosted test-data write occurred. Phone and
+cross-device behavior still need acceptance. Earlier unapplied/pending-approval
+statements below describe the historical preparation and are superseded here.
+
+**Security repair update:** Owner approved the scoped dependency repair and
+instructed validation/review followed by application of the already-approved
+SQL. Current audit reports zero findings; local functional/security checks pass.
+Fresh candidate CI/review remains required. The exact SQL below is unchanged.
+The CLI cannot initialize in the read-only home, so use the supported MCP
+migration action and record its observed ledger version and exact SQL hash.
+No local timestamp has been invented; no live application has occurred yet.
+
+**December 8 approval update:** The owner approved applying the exact SQL hash
+below to the named project after validation and review. Approval is retained;
+do not ask for it again. The migration remains unapplied because PR #117's
+required dependency audit failed and independent review remains unverified.
+The [current receipt](../../docs/screen-handoffs/19-personal-alibis.md#december-8--exact-migration-approved-validation-blocked)
+records the concrete separate dependency-repair decision and preserved scope.
+Earlier approval-pending statements below are superseded only for that exact SQL.
+
+## December 8, 2026 — current review target
+
+Main was freshly verified as `2877e584eebf6f2bdd44a2af380bfba9fc694494`
+(PR #114). The dashboard redesign, competition pages, profile menu, branding,
+and alibi editor already exist there. A read-only metadata query against the
+named project `twfyeoywjexxnhnluomv` found no `public.personal_alibis`,
+`da_save_personal_alibi`, or `da_delete_personal_alibi`. No content was queried.
+The earlier implementation and CI receipts below are historical evidence.
+
+The exact database approval target remains [personal_alibis.sql](personal_alibis.sql),
+SHA-256 `9e77612fecc7b1e81b5b0721837f7e741e9c002a8541bd78586af3a74d3a79cb`.
+It adds one account-owned table, one owner/sort index, four owner-only RLS
+policies, and two security-invoker functions. It does not alter scoring,
+team/season data, authentication settings, services, or deployment bindings.
+No SQL change or migration application has been made in this recovery pass.
+
+Before application, separately approve this SQL for that project and the named
+hosted synthetic acceptance scope. Then generate the canonical migration,
+verify the exact SQL, apply once, check policies/column grants/function ACLs and
+security advisors, and reconcile the existing migration release gate in its own
+reviewed change. Never update the gate fingerprint merely to bypass unrelated
+pending migrations. Draft PR #102 concerns a different migration and is excluded.
+Two isolated synthetic accounts must demonstrate owner-only reads/writes,
+reopen/edit/delete across devices, and stale-write rejection before acceptance.
+No test account creation, email, production content access, or live write is
+authorized by this proposal itself.
+
+Recovery verification: current typecheck, personal/dashboard/navigation unit
+checks, disposable SQL ownership/retry/conflict/delete/cascade suite, Chromium
+editor workflow and Home checks, and Worker packaging passed locally. The
+delete service now rejects revision zero before calling SQL, while allowing
+the maximum saved integer revision for deletion. The existing browser workflow
+can select WebKit and is added to the existing WebKit CI coverage. Local WebKit
+launch is blocked by missing system libraries; no pass is claimed. Refer to the
+current [screen receipt](../../docs/screen-handoffs/19-personal-alibis.md) and its
+draft PR for final-head results. Physical iPhone, independently concurrent
+database sessions, hosted behavior, backup recovery, and native device sharing
+remain unverified. A browser fixture with two views is not a hosted concurrency
+test. No dependency versions or lockfile changed.
+
 The owner authorized the capability. Live schema application still requires review and approval of [the SQL proposal](personal_alibis.sql). It is intentionally outside the migrations directory and has not been applied.
 
 One new table, `public.personal_alibis`, stores an account-owned UUID, optional title (80 characters), plain text (4,000 characters), one of the four existing categories, revision, last save command ID, and creation/update times. Ownership comes from the verified Supabase session and `auth.uid()`, never client input, nickname, team membership, captain status, or user metadata. Alibis have no game, team or season foreign keys. The account owner can reopen saved entries on another signed-in device.

@@ -2,8 +2,8 @@
 import type { ProjectTracker } from "../lib/project-status";
 export const projectTracker: ProjectTracker = {
   schemaVersion: 1,
-  revision: 93,
-  updatedAt: "2026-11-13",
+  revision: 98,
+  updatedAt: "2026-12-08",
   scope:
     "Required first-release work. Optional future ideas are excluded from percentages.",
   release: {
@@ -656,18 +656,18 @@ export const projectTracker: ProjectTracker = {
           title: "Write, generate, edit and privately save personal alibis",
           status: "in_progress",
           evidence:
-            "Editor and session-verified service implement write/generate/edit/save, reopen/copy/share/edit/delete, revision conflicts and uncertain-save retries. New account-owned persistence SQL passed disposable owner/nonowner/anonymous/forged-owner/retry/conflict/delete/cascade tests in GitHub validation; React editor save/reopen/edit/copy/share/delete tests passed with synthetic transport. No live alibi table exists and no proposal has been applied. Saving stays disabled until setup is available.",
-          next: "Approve the exact reviewed persistence proposal before live application, verify live grants/RLS/advisors with isolated synthetic accounts, and complete cross-device saving/deletion and phone copy/share acceptance.",
+            "December 8: existing editor/service covers write/generate/edit/save, reopen/copy/share/delete, revision conflicts and uncertain retries. Security patch candidate 2d081a2 passed required CI 48212260167, including Chromium/WebKit, and independent review. Exact approved persistence SQL was then applied once as hosted ledger 20261209022811; owner-only forced RLS, grants, installed RPC bodies and unchanged security advisors verified. Application security updates and delete validation remain in open unmerged PR #117. Hosted behavioral writes, physical-phone/native-share and cross-device acceptance remain unverified; source-ledger reconciliation precedes any integration. Current receipt: docs/screen-handoffs/19-personal-alibis.md.",
+          next: "Applied storage ledger 20261209022811 is reconciled to byte-identical canonical source; release policy adds only that verified migration and SQL tests assert the approved hash. Finish fresh PR #117 head validation/review, report readiness for the separate merge decision, then complete phone/cross-device/native-share acceptance with named scope. M3-5/M2 remain open; no database reapplication, merge/deployment or hosted data writes occurred. See 19-personal-alibis.md.",
           kind: "work",
         },
         {
           id: "M4-30",
           group: "M4.5 Social/integration",
           title: "Approve private alibi persistence and security scope",
-          status: "blocked",
+          status: "done",
           evidence:
-            "Proposal specifies account-only RLS and explicit grants, invoker RPCs, no team/game links, ownership immutability, revision checks, deletion semantics and provider backup/privacy limits. Community features remain deferred.",
-          next: "Review supabase/proposals/personal_alibis.sql and README.md plus disposable test results before authorizing the exact live migration.",
+            "December 8: owner approved exact account-private SQL and scoped security updates in PR #117. Required CI 48212260167 and independent review passed on 2d081a2. Applied once through MCP as ledger 20261209022811/personal_alibis; installed RPC bodies match the approved source, forced owner-only RLS/column and function grants/constraints/indexes verified, security advisors unchanged. See docs/screen-handoffs/19-personal-alibis.md for exact hashes and receipt. This closes the approval decision, not M4-29 phone/cross-device acceptance. No merge/deployment or hosted test-data writes occurred; community features remain deferred.",
+          next: "",
           kind: "decision",
         },
       ],
