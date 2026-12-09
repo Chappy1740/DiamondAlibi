@@ -7,6 +7,7 @@ const assert = require("node:assert/strict");
 (async () => {
   let server, browser;
   let items = [], lostReceipt = false;
+  const saveCalls = [];
   const competitionCalls = [];
   const errors = [];
   try {
@@ -37,6 +38,7 @@ const assert = require("node:assert/strict");
         const input=JSON.parse(raw);let result;
         if(req.url === "/list") result={status:"ok",items,hasMore:false};
         else if(req.url === "/save") {
+          saveCalls.push(input);
           const prior=items.find(i=>i.id===input.id);
           if(input.action === "delete") {
             if(prior && prior.revision!==input.revision) result={status:"conflict"};
@@ -71,19 +73,50 @@ const assert = require("node:assert/strict");
     await page.getByText("Alibi saved to your account.",{exact:true}).waitFor();
     assert.equal(items.length,1);assert.equal(await page.evaluate(()=>window.injected),undefined);
     assert.deepEqual(await page.evaluate(()=>window.__copies),[]);assert.deepEqual(await page.evaluate(()=>window.__shares),[]);
+    await page.getByRole("button",{name:"New alibi",exact:true}).click();
+    for (const width of [320,390,800,1440]) {
+      await page.setViewportSize({width,height:844});
+      const savedCard=page.getByRole("button",{name:/Untitled alibi.*Reopen/});
+      await savedCard.click();
+      const heading=page.getByRole("heading",{name:"Editing: Untitled alibi",exact:true});
+      await page.waitForFunction(()=>document.activeElement?.textContent === "Editing: Untitled alibi");
+      assert.equal(await heading.evaluate(el=>{const r=el.getBoundingClientRect();return r.top>=0&&r.bottom<=innerHeight;}),true,"opening a saved card brings its editor heading into view");
+      assert.equal(await page.getByRole("button",{name:"Save changes",exact:true}).count(),1);
+      const before=JSON.stringify(items), calls=saveCalls.length;
+      await page.getByLabel("Title Optional",{exact:true}).fill("Unsaved rename");
+      await page.getByLabel("Your alibi",{exact:true}).fill("Unsaved body");
+      await page.getByLabel("Category",{exact:true}).selectOption("Bad Plays");
+      assert.equal(await heading.count(),1,"editing identity uses the saved title until save succeeds");
+      await page.getByRole("button",{name:"Cancel editing",exact:true}).click();
+      await page.waitForFunction(()=>document.activeElement?.classList.contains("alibi-saved"));
+      assert.equal(saveCalls.length,calls,"cancel never sends a save or delete");
+      assert.equal(JSON.stringify(items),before,"cancel preserves the saved record and revision");
+      assert.equal(await page.getByRole("heading",{name:"Write an alibi",exact:true}).count(),1);
+      assert.equal(await page.getByLabel("Your alibi",{exact:true}).inputValue(),"");
+      await savedCard.press("Enter");
+      await page.waitForFunction(()=>document.activeElement?.textContent === "Editing: Untitled alibi");
+      assert.equal(await page.getByLabel("Title Optional",{exact:true}).inputValue(),"");
+      assert.equal(await page.getByLabel("Your alibi",{exact:true}).inputValue(),items[0].body);
+      assert.equal(await page.getByLabel("Category",{exact:true}).inputValue(),"New Gear");
+      assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
+    }
     const second=await context.newPage();second.on("pageerror",error=>errors.push(error.message));
     await second.goto(base);await second.getByRole("button",{name:/Untitled alibi.*Reopen/}).click();
     assert.equal(await second.getByLabel("Your alibi",{exact:true}).inputValue(),items[0].body);
     await second.getByLabel("Your alibi",{exact:true}).fill("Synthetic newer-device edit");
-    await second.getByRole("button",{name:"Save alibi",exact:true}).click();
+    await second.getByLabel("Title Optional",{exact:true}).fill("Synthetic renamed alibi");
+    await second.getByRole("button",{name:"Save changes",exact:true}).click();
     await second.getByText("Alibi saved to your account.",{exact:true}).waitFor();
+    assert.equal(items.length,1);assert.equal(items[0].revision,2);
+    assert.equal(await second.getByRole("heading",{name:"Editing: Synthetic renamed alibi",exact:true}).count(),1);
     await page.getByLabel("Your alibi",{exact:true}).fill("Synthetic stale edit");
-    await page.getByRole("button",{name:"Save alibi",exact:true}).click();
+    await page.getByRole("button",{name:"Save changes",exact:true}).click();
     await page.getByText("This alibi changed on another device.",{exact:false}).waitFor();
     assert.equal(items[0].body,"Synthetic newer-device edit");
     assert.equal(await page.getByLabel("Your alibi",{exact:true}).inputValue(),"Synthetic stale edit");
     await page.getByRole("button",{name:"Refresh saved alibis",exact:true}).click();
-    await page.getByRole("button",{name:/Untitled alibi.*Reopen/}).click();
+    await page.getByRole("button",{name:/Synthetic renamed alibi.*Reopen/}).click();
+    assert.equal(await page.getByRole("heading",{name:"Editing: Synthetic renamed alibi",exact:true}).count(),1);
     await page.getByRole("button",{name:"New alibi",exact:true}).click();
     for(const category of ["New Gear","At Home","Bad Plays","Team Shenanigans"]) {
       await page.getByLabel("Category",{exact:true}).selectOption(category);

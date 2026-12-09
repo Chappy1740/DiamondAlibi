@@ -7,6 +7,8 @@ export function AlibiEditor({ initial = { status: "setup-required" }, saveAction
   reloadAction?: (offset?: number) => Promise<AlibiPage>;
 }) {
   const editorId = useId();
+  const editorHeading = useRef<HTMLHeadingElement>(null);
+  const savedButtons = useRef(new Map<string, HTMLButtonElement>());
   const [category, setCategory] = useState<AlibiCategory>("New Gear");
   const [title, setTitle] = useState("");
   const [body, setBody] = useState("");
@@ -23,9 +25,23 @@ export function AlibiEditor({ initial = { status: "setup-required" }, saveAction
   const locked = useRef(false);
   useEffect(() => setCanShare(typeof navigator.share === "function"), []);
   const disabled = busy || retry;
-  function open(item: PersonalAlibi | null) {
+  function open(item: PersonalAlibi | null, reveal = false) {
     setSelected(item); setTitle(item?.title ?? ""); setBody(item?.body ?? "");
     setCategory(item?.category ?? "New Gear"); setDeleteConfirm(false); setMessage("");
+    if (reveal) requestAnimationFrame(() => {
+      editorHeading.current?.focus({ preventScroll: true });
+      editorHeading.current?.scrollIntoView({ block: "start", behavior: "instant" });
+    });
+  }
+  function cancelEditing() {
+    if (!selected) return;
+    const savedButton = savedButtons.current.get(selected.id);
+    open(null);
+    setMessage("Editing canceled. Unsaved changes were discarded.");
+    requestAnimationFrame(() => {
+      savedButton?.focus({ preventScroll: true });
+      savedButton?.scrollIntoView({ block: "nearest", behavior: "instant" });
+    });
   }
   async function reload(more = false) {
     if (!reloadAction || locked.current) return;
@@ -75,7 +91,7 @@ export function AlibiEditor({ initial = { status: "setup-required" }, saveAction
   return <>
     <div className="page-heading"><div><span className="eyebrow">Your side of the story</span><h1>My alibis</h1><p>Write your own or give the generator a turn.</p></div></div>
     <section className="card detail-card alibi-editor">
-      <h2>{selected ? "Edit alibi" : "Write an alibi"}</h2>
+      <h2 ref={editorHeading} tabIndex={-1}>{selected ? `Editing: ${selected.title || "Untitled alibi"}` : "Write an alibi"}</h2>
       {!available && <p className="connection-notice">{initial.status === "auth-required" ? "Sign in to save your alibis." : initial.status === "unavailable" ? "Saved alibis are unavailable. Refresh to retry." : "Saving is being prepared. You can write, generate, copy and share now."}</p>}
       <label>Title <span className="micro">Optional</span><input value={title} onChange={(e) => setTitle(e.target.value)} maxLength={80} disabled={disabled} /></label>
       <label>Category<select aria-label="Category" value={category} onChange={(e) => setCategory(e.target.value as AlibiCategory)} disabled={disabled}>{ALIBI_CATEGORIES.map((c) => <option key={c}>{c}</option>)}</select></label>
@@ -87,8 +103,9 @@ export function AlibiEditor({ initial = { status: "setup-required" }, saveAction
       <textarea id={`${editorId}-body`} value={body} onChange={(e) => setBody(e.target.value)} rows={5} maxLength={4000} disabled={disabled} />
       {body && <blockquote aria-live="polite">“{body}”</blockquote>}
       <div className="action-row">
-        <button className="button primary" disabled={disabled || !available || !body.trim()} onClick={() => void send({ action: "save", id: selected?.id ?? crypto.randomUUID(), commandId: crypto.randomUUID(), revision: selected?.revision ?? 0, title, body, category })}>{busy ? "Working…" : "Save alibi"}</button>
-        <button className="button secondary" disabled={disabled} onClick={() => open(null)}>New alibi</button>
+        <button className="button primary" disabled={disabled || !available || !body.trim()} onClick={() => void send({ action: "save", id: selected?.id ?? crypto.randomUUID(), commandId: crypto.randomUUID(), revision: selected?.revision ?? 0, title, body, category })}>{busy ? "Working…" : selected ? "Save changes" : "Save alibi"}</button>
+        {selected && <button className="button secondary" disabled={disabled} onClick={cancelEditing}>Cancel editing</button>}
+        <button className="button secondary" disabled={disabled} onClick={() => open(null, true)}>New alibi</button>
         {body && <>
           <button className="button secondary" disabled={busy} onClick={async () => { try { await navigator.clipboard.writeText(body); setMessage("Alibi copied. Your defense is ready."); } catch { setMessage("Clipboard unavailable. Select the alibi text and copy it manually."); } }}>Copy alibi</button>
           <button className="button secondary" disabled={busy || !canShare} onClick={async () => { try { await navigator.share({ text: body }); setMessage("Share action handed to your device."); } catch (error) { setMessage(error instanceof DOMException && error.name === "AbortError" ? "Sharing canceled. Your alibi stayed here." : "Sharing unavailable. Try copying the alibi instead."); } }}>Share alibi</button>
@@ -102,7 +119,7 @@ export function AlibiEditor({ initial = { status: "setup-required" }, saveAction
     </section>
     {reloadAction && <section className="card detail-card"><div className="scorebook-toolbar"><h2>Saved alibis</h2><button className="button secondary" disabled={disabled} onClick={() => void reload()}>Refresh saved alibis</button></div>
       {available && !items.length && <p>No saved alibis yet.</p>}
-      <div className="alibi-list">{items.map((item) => <button className="alibi-saved" key={item.id} disabled={disabled} onClick={() => open(item)}><strong>{item.title || "Untitled alibi"}</strong><span>{item.category} · {item.updated_at.slice(0, 10)}</span><p>{item.body}</p><span className="text-link">Reopen & edit →</span></button>)}</div>
+      <div className="alibi-list">{items.map((item) => <button className="alibi-saved" key={item.id} ref={(node) => { if (node) savedButtons.current.set(item.id, node); else savedButtons.current.delete(item.id); }} disabled={disabled} onClick={() => open(item, true)}><strong>{item.title || "Untitled alibi"}</strong><span>{item.category} · {item.updated_at.slice(0, 10)}</span><p>{item.body}</p><span className="text-link">Reopen & edit →</span></button>)}</div>
       {hasMore && <button className="button secondary" disabled={disabled} onClick={() => void reload(true)}>Load older alibis</button>}
     </section>}
   </>;
