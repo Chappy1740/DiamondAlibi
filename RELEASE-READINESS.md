@@ -1,5 +1,18 @@
 # Release readiness and recovery
 
+### December 8 — approved dependency repair verified locally
+
+Owner approved the scoped security update and instructed validation/review,
+then application of the already-approved exact alibi SQL. Current pins are
+Next 16.4.5, glob 14.0.6, minimatch 11.0.10, Terser 5.51.3 and ws 8.23.0;
+all other direct versions and release gates remain unchanged. Audit reports
+zero vulnerabilities; typecheck, 209 units, 33 gate tests, disposable alibi SQL,
+Chromium workflow/Home/profile checks and Worker packaging pass locally.
+Fresh exact-head CI and independent review, including the unchanged SQL, are
+required before the live application. No migration or deployment has occurred.
+[Current receipt](docs/screen-handoffs/19-personal-alibis.md#december-8--security-repair-authorized-and-locally-verified).
+Prior failed-audit and pending-authorization entries below are historical.
+
 ### December 8 — private-alibi approval received; required audit fails
 
 Owner approved the exact SQL linked from PR #117 for the named project, after

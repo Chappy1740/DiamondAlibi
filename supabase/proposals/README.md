@@ -1,5 +1,13 @@
 # Private saved alibis: proposed persistence
 
+**Security repair update:** Owner approved the scoped dependency repair and
+instructed validation/review followed by application of the already-approved
+SQL. Current audit reports zero findings; local functional/security checks pass.
+Fresh candidate CI/review remains required. The exact SQL below is unchanged.
+The CLI cannot initialize in the read-only home, so use the supported MCP
+migration action and record its observed ledger version and exact SQL hash.
+No local timestamp has been invented; no live application has occurred yet.
+
 **December 8 approval update:** The owner approved applying the exact SQL hash
 below to the named project after validation and review. Approval is retained;
 do not ask for it again. The migration remains unapplied because PR #117's

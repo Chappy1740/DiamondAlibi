@@ -2,7 +2,7 @@
 import type { ProjectTracker } from "../lib/project-status";
 export const projectTracker: ProjectTracker = {
   schemaVersion: 1,
-  revision: 95,
+  revision: 96,
   updatedAt: "2026-12-08",
   scope:
     "Required first-release work. Optional future ideas are excluded from percentages.",
@@ -667,7 +667,7 @@ export const projectTracker: ProjectTracker = {
           status: "blocked",
           evidence:
             "December 8: owner approved the exact account-private SQL in PR #117 after validation/review. Approval persists, but application remains blocked by the required inherited dependency-audit failure and pending independent review. Fresh metadata confirms the table/RPCs are absent; no migration applied. Exact hash, approval and concrete security-patch proposal are in docs/screen-handoffs/19-personal-alibis.md. Community features remain deferred.",
-          next: "Obtain scoped security-dependency repair authority, pass required validation and independent review, then apply the already-approved exact alibi migration once and verify RLS/grants/advisors. Do not request the same migration approval again; hosted synthetic-account writes need their named scope.",
+          next: "Security repair is owner-approved and locally verified (audit zero, 209 units, 33 gate checks, SQL/Chromium/build). Pass fresh exact-head CI and independent review of the candidate and unchanged SQL; apply the already-approved exact migration once and verify RLS/grants/advisors. Do not request the same approval again; hosted synthetic-account writes need their named scope.",
           kind: "decision",
         },
       ],

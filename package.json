@@ -45,13 +45,15 @@
     "@supabase/supabase-js": "2.117.3",
     "jose": "6.2.12",
     "lucide-react": "1.53.0",
-    "next": "16.4.1",
+    "next": "16.4.5",
     "react": "19.3.0",
     "react-dom": "19.3.0"
   },
   "overrides": {
-    "glob": "14.0.2",
-    "minimatch": "11.0.1",
+    "glob": "14.0.6",
+    "minimatch": "11.0.10",
+    "terser": "5.51.3",
+    "ws": "8.23.0",
     "body-parser": "2.4.0",
     "undici@^6.0.0": "6.29.1",
     "undici@^7.0.0": "7.30.1"

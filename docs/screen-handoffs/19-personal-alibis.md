@@ -1,5 +1,38 @@
 # 19 — Personal alibis: Screen handoff
 
+### December 8 — security repair authorized and locally verified
+
+Owner explicitly approved the security updates: **"Validate and review, then
+apply the approved migration."** The existing schema approval remains for the
+exact unchanged SQL hash below. No repeat approval is needed. Codex continues
+as sole implementer on the same branch/PR #117; main remains `2877e584`.
+
+Pinned repair: Next 16.4.5, glob 14.0.6, minimatch 11.0.10, Terser 5.51.3,
+ws 8.23.0. The latter four are transitive overrides; direct build-tool versions
+and the adapter fix/release gates remain unchanged. The initially proposed
+minimatch 11.0.8 now has a newer low-severity advisory, so the same approved
+package is patched to 11.0.10. Licenses and engine/React peer compatibility were
+checked against registry metadata; existing bundled notices remain required.
+
+Current local results: npm audit zero vulnerabilities, typecheck, all 209 unit
+checks, 33 release-gate checks, disposable private-alibi ownership SQL,
+Chromium alibi workflow/Home/profile/Clubhouse checks and Worker build pass.
+An initial unit attempt could not bind local fixtures under the command sandbox;
+the same suite passed with the normal additional network permission. No source
+test assertion or security check was weakened. WebKit is still a CI requirement,
+not a local pass. Review on earlier functional head `807cf48` completed without
+findings, but this security candidate requires fresh exact-head CI and review,
+including the unchanged SQL proposal, before application.
+
+The current Supabase CLI cannot initialize its config under the read-only home;
+no local canonical migration file has been generated. The supported MCP migration
+action must assign a ledger version and that observed version must be preserved
+with the exact source hash. Do not invent a timestamp, reapply an uncertain
+result, or alter the release fingerprint to bypass unrelated migration work.
+Next: publish/review/validate this candidate, recheck object absence and advisor
+baseline, apply the approved SQL once through MCP, then verify schema/ACL/RLS and
+advisors. No hosted account or personal-content write/test is included.
+
 ### December 8 — exact migration approved; validation blocked
 
 The owner replied **"I approve"** to applying the exact private-alibi SQL
