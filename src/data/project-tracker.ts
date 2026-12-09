@@ -2,7 +2,7 @@
 import type { ProjectTracker } from "../lib/project-status";
 export const projectTracker: ProjectTracker = {
   schemaVersion: 1,
-  revision: 96,
+  revision: 97,
   updatedAt: "2026-12-08",
   scope:
     "Required first-release work. Optional future ideas are excluded from percentages.",
@@ -657,17 +657,17 @@ export const projectTracker: ProjectTracker = {
           status: "in_progress",
           evidence:
             "December 8 recovery from main 2877e584: fresh read-only metadata confirms storage/save/delete functions absent; exact private SQL proposal remains unchanged and unapplied. Current local typecheck, owner-isolation SQL, personal/dashboard/navigation units, Chromium editor/Home workflow and Worker build pass. Delete revision validation is aligned to SQL; the synthetic alibi workflow now supports WebKit CI, with local WebKit blocked by missing host libraries. See docs/screen-handoffs/19-personal-alibis.md and the scoped draft for final-head evidence. Earlier editor/service implementation covers write/generate/edit/save, reopen/copy/share/delete, revision conflicts and uncertain retries. Saving stays disabled until setup; live and physical-phone/cross-device acceptance remain open.",
-          next: "Approve the exact reviewed persistence proposal before live application, verify live grants/RLS/advisors with isolated synthetic accounts, and complete cross-device saving/deletion and phone copy/share acceptance.",
+          next: "The exact owner-approved storage SQL was applied once as ledger 20261209022811 after CI/review passed on 2d081a2. Schema/RLS/grants/RPC bodies/advisors are verified. Reconcile canonical migration source before separately authorized integration; complete phone/cross-device/native copy/share acceptance only with named scope. No merge/deployment or hosted test-data writes occurred; see 19-personal-alibis.md.",
           kind: "work",
         },
         {
           id: "M4-30",
           group: "M4.5 Social/integration",
           title: "Approve private alibi persistence and security scope",
-          status: "blocked",
+          status: "done",
           evidence:
-            "December 8: owner approved the exact account-private SQL in PR #117 after validation/review. Approval persists, but application remains blocked by the required inherited dependency-audit failure and pending independent review. Fresh metadata confirms the table/RPCs are absent; no migration applied. Exact hash, approval and concrete security-patch proposal are in docs/screen-handoffs/19-personal-alibis.md. Community features remain deferred.",
-          next: "Security repair is owner-approved and locally verified (audit zero, 209 units, 33 gate checks, SQL/Chromium/build). Pass fresh exact-head CI and independent review of the candidate and unchanged SQL; apply the already-approved exact migration once and verify RLS/grants/advisors. Do not request the same approval again; hosted synthetic-account writes need their named scope.",
+            "December 8: owner approved exact account-private SQL and scoped security updates in PR #117. Required CI 48212260167 and independent review passed on 2d081a2. Applied once through MCP as ledger 20261209022811/personal_alibis; installed RPC bodies match the approved source, forced owner-only RLS/column and function grants/constraints/indexes verified, security advisors unchanged. See docs/screen-handoffs/19-personal-alibis.md for exact hashes and receipt. This closes the approval decision, not M4-29 phone/cross-device acceptance. No merge/deployment or hosted test-data writes occurred; community features remain deferred.",
+          next: "",
           kind: "decision",
         },
       ],

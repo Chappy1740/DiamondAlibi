@@ -1,5 +1,26 @@
 # Release readiness and recovery
 
+## December 8 — private-alibi migration applied once
+
+Required CI [48212260167](https://github.com/Chappy1740/DiamondAlibi/actions/runs/48212260167)
+and independent review passed on `2d081a2d3e6a922f47881be152225ee8c7bc4d83`.
+The approved unchanged SQL (SHA-256
+`9e77612fecc7b1e81b5b0721837f7e741e9c002a8541bd78586af3a74d3a79cb`)
+was applied once through MCP and read back as ledger version
+**`20261209022811` / `personal_alibis`**. Do not reapply. Installed RPC body
+hashes match source; owner-only forced RLS, table/column/function grants,
+constraints and indexes are verified. Security advisors are unchanged (fourteen
+existing INFO notices, no warning/error returned).
+
+Full receipt and the source/ledger mapping are in
+[19-personal-alibis.md](docs/screen-handoffs/19-personal-alibis.md#december-8--approved-migration-applied-and-verified).
+CLI initialization is blocked by read-only home; canonical migration-source
+reconciliation remains before integration. No release fingerprint was changed.
+No hosted test-data writes, auth/access changes, merge or Worker deployment
+occurred. PR #117 stays open; no merge authority is inferred. Physical-phone,
+cross-device and native-share acceptance remain open, as do M3-5 and M2.
+Earlier approval/CI/application-pending paragraphs below are historical.
+
 ### December 8 — approved dependency repair verified locally
 
 Owner approved the scoped security update and instructed validation/review,

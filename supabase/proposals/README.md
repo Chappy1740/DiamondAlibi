@@ -1,5 +1,24 @@
 # Private saved alibis: proposed persistence
 
+## Applied receipt — December 8, 2026 CT
+
+The exact SQL hash below was applied **once** to the named project after required
+CI and independent review passed on `2d081a2d3e6a922f47881be152225ee8c7bc4d83`.
+The observed hosted ledger version is **`20261209022811`**, name
+`personal_alibis`. Do not apply this proposal again. RLS is enabled/forced with
+four owner-only policies; anonymous access/execute and owner reassignment are
+denied; both invoker RPC bodies match the approved source. Columns, constraints,
+indexes and grants were read back. Security advisors match the pre-change
+baseline. [Full receipt](../../docs/screen-handoffs/19-personal-alibis.md#december-8--approved-migration-applied-and-verified).
+
+The CLI could not initialize in the read-only home, so the provider-assigned
+ledger version and this exact source hash are the mapping; no local migration
+timestamp was invented. Canonical source reconciliation remains before reviewed
+integration, without changing unrelated migration fingerprints. No merge,
+production Worker deployment or hosted test-data write occurred. Phone and
+cross-device behavior still need acceptance. Earlier unapplied/pending-approval
+statements below describe the historical preparation and are superseded here.
+
 **Security repair update:** Owner approved the scoped dependency repair and
 instructed validation/review followed by application of the already-approved
 SQL. Current audit reports zero findings; local functional/security checks pass.

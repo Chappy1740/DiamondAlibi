@@ -1,5 +1,53 @@
 # 19 — Personal alibis: Screen handoff
 
+## December 8 — approved migration applied and verified
+
+**Recovered for this scope.** Codex verified PR #117 remained on
+`2d081a2d3e6a922f47881be152225ee8c7bc4d83`, based on main
+`2877e584eebf6f2bdd44a2af380bfba9fc694494`, with a clean task checkout.
+Required validation [48212260167](https://github.com/Chappy1740/DiamondAlibi/actions/runs/48212260167)
+passed all 60 reported steps, including audit, units/SQL, Chromium/WebKit
+alibi/Home/Games/scorebook/built-page suites and Worker packaging. The matching
+Cloudflare branch build passed; it is not production delivery. Independent
+[review](https://github.com/Chappy1740/DiamondAlibi/pull/117#issuecomment-7537885096)
+completed on that exact head with no findings or unresolved review threads.
+The review request explicitly included the unchanged private-alibi SQL.
+
+Under the owner's existing exact-SQL and security-update approvals, Codex
+rechecked object absence and source SHA-256, then called the supported MCP
+migration action once. It returned success. A fresh ledger query confirms one
+`personal_alibis` entry, version **`20261209022811`**, in the named project.
+Source remains `supabase/proposals/personal_alibis.sql`, SHA-256
+`9e77612fecc7b1e81b5b0721837f7e741e9c002a8541bd78586af3a74d3a79cb`.
+Do not reapply it. No CLI-generated local migration was created because its
+configuration directory is read-only; preserve this observed ledger mapping,
+and reconcile the canonical migration source before any reviewed integration.
+No migration release fingerprint or other pending migration was altered.
+
+Post-application metadata readback verified nine columns, primary/owner-sort
+indexes, exact text/category/revision checks and account-delete cascade; RLS
+enabled and forced; exactly four authenticated owner-only policies, including
+both UPDATE predicates. Anonymous table access is false. Authenticated SELECT
+and DELETE are granted; column grants allow content changes but not owner, ID,
+or creation-time reassignment. Both RPCs are SECURITY INVOKER with empty search
+paths, authenticated execution, and no PUBLIC/anon execution. Installed body
+MD5s match the approved source: save `ac60f0ef6c228a80b61d7dd039d96159`,
+delete `bdec1f0be5ff24a14dc0451f43de1200`. Security advisors remain at the same
+fourteen pre-existing INFO RLS/no-policy notices, with no returned warning/error
+or new finding. These are schema/security readbacks, not hosted behavioral UAT.
+
+No hosted test-data/content writes, accounts, messages, auth/access changes,
+spending, PR merge, or production Worker deployment occurred. Existing dashboard,
+scoring, team/season isolation, signed Beverage credits and audit code are
+preserved. M3-5 and M2 remain open. M4-30's approval decision is complete;
+M4-29 retains phone/cross-device/native-share acceptance. The receipt commit
+changes records only and does not replace the tested/reviewed candidate evidence.
+
+Next: separately authorized integration/source-ledger reconciliation and later
+owner iPhone acceptance, one step at a time. First phone check is to refresh
+My alibis and confirm the setup-unavailable notice clears; do not infer a saved
+record or cross-device success from that screen. No merge is authorized here.
+
 ### December 8 — security repair authorized and locally verified
 
 Owner explicitly approved the security updates: **"Validate and review, then
