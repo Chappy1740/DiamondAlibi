@@ -2,8 +2,8 @@
 import type { ProjectTracker } from "../lib/project-status";
 export const projectTracker: ProjectTracker = {
   schemaVersion: 1,
-  revision: 93,
-  updatedAt: "2026-11-13",
+  revision: 94,
+  updatedAt: "2026-12-08",
   scope:
     "Required first-release work. Optional future ideas are excluded from percentages.",
   release: {
@@ -656,7 +656,7 @@ export const projectTracker: ProjectTracker = {
           title: "Write, generate, edit and privately save personal alibis",
           status: "in_progress",
           evidence:
-            "Editor and session-verified service implement write/generate/edit/save, reopen/copy/share/edit/delete, revision conflicts and uncertain-save retries. New account-owned persistence SQL passed disposable owner/nonowner/anonymous/forged-owner/retry/conflict/delete/cascade tests in GitHub validation; React editor save/reopen/edit/copy/share/delete tests passed with synthetic transport. No live alibi table exists and no proposal has been applied. Saving stays disabled until setup is available.",
+            "December 8 recovery from main 2877e584: fresh read-only metadata confirms storage/save/delete functions absent; exact private SQL proposal remains unchanged and unapplied. Current local typecheck, owner-isolation SQL, personal/dashboard/navigation units, Chromium editor/Home workflow and Worker build pass. Delete revision validation is aligned to SQL; the synthetic alibi workflow now supports WebKit CI, with local WebKit blocked by missing host libraries. See docs/screen-handoffs/19-personal-alibis.md and the scoped draft for final-head evidence. Earlier editor/service implementation covers write/generate/edit/save, reopen/copy/share/delete, revision conflicts and uncertain retries. Saving stays disabled until setup; live and physical-phone/cross-device acceptance remain open.",
           next: "Approve the exact reviewed persistence proposal before live application, verify live grants/RLS/advisors with isolated synthetic accounts, and complete cross-device saving/deletion and phone copy/share acceptance.",
           kind: "work",
         },

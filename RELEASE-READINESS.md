@@ -1,5 +1,27 @@
 # Release readiness and recovery
 
+## December 8, 2026 — dashboard and saved-alibi recovery
+
+Main `2877e584eebf6f2bdd44a2af380bfba9fc694494` already contains the requested
+dashboard, competition pages, profile menu and alibi editor. The fresh Cloud
+checkout is clean at that baseline; desktop working trees and current deployed
+version are UNKNOWN. Do not replay earlier redesigns or release approvals.
+
+Codex's scoped `codex/saved-alibis-readiness` draft aligns delete validation with
+SQL and extends the existing workflow to WebKit CI. Current local unit, SQL
+ownership/isolation, Chromium workflow/Home and Worker build checks pass;
+WebKit launch lacks host libraries and remains unverified locally. Final-head
+checks/review live in the draft PR; no merge/deployment has occurred in this pass.
+The owner's current implementation/commit/push/deployment authority is recorded
+in [the screen receipt](docs/screen-handoffs/19-personal-alibis.md).
+
+Read-only metadata confirms private alibi storage and both RPCs are absent in
+the named Supabase project. [The exact SQL proposal](supabase/proposals/README.md#december-8-2026--current-review-target)
+is reviewable and unchanged; live schema/auth/access and hosted synthetic tests
+still require their separate concrete approval. Do not alter another migration
+or its gate to release this work. M4-29/M4-30, M3-5 and physical-phone acceptance
+remain open. Unrelated PRs and prior acceptance records below are preserved.
+
 ## November 13, 2026 — Removed profile photo still visible
 
 **AMBER.** Supabase accepted the deletion and served cached bytes to the

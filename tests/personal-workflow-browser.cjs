@@ -1,5 +1,5 @@
 // Actual React controls, synthetic transport only. No hosted data or sharing.
-const { chromium } = require("playwright");
+const { chromium, webkit } = require("playwright");
 const esbuild = require("esbuild");
 const fs = require("node:fs");
 const http = require("node:http");
@@ -56,7 +56,8 @@ const assert = require("node:assert/strict");
     });
     await new Promise(resolve=>server.listen(0,"127.0.0.1",resolve));
     const base=`http://127.0.0.1:${server.address().port}`;
-    browser=await chromium.launch({headless:true,...(process.env.BROWSER_EXECUTABLE?{executablePath:process.env.BROWSER_EXECUTABLE}:{})});
+    const engine = process.env.BROWSER_ENGINE === "webkit" ? webkit : chromium;
+    browser=await engine.launch({headless:true,...(engine === chromium && process.env.BROWSER_EXECUTABLE?{executablePath:process.env.BROWSER_EXECUTABLE}:{})});
     const context=await browser.newContext({viewport:{width:390,height:844}});
     await context.addInitScript(()=>{
       window.__copies=[];window.__shares=[];
@@ -112,6 +113,6 @@ const assert = require("node:assert/strict");
     assert.ok((await page.evaluate(()=>window.__routes))[0].startsWith(`/leagues/${competitionCalls[0].competitionId}?team=`));
     for(const width of [320,390,800,1440]) {await page.setViewportSize({width,height:900});assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>window.innerWidth),false);}
     assert.deepEqual(errors,[]);
-    console.log("PASS actual React personal workflow: manual/generated editing, reopen, two-view conflict preservation, uncertain retry without duplicates, explicit copy/share/delete, zero-limit competition creation/navigation, and responsive overflow checks. Synthetic transport only.");
+    console.log(`PASS ${process.env.BROWSER_ENGINE || "chromium"} actual React personal workflow: manual/generated editing, reopen, two-view conflict preservation, uncertain retry without duplicates, explicit copy/share/delete, zero-limit competition creation/navigation, and responsive overflow checks. Synthetic transport only.`);
   } finally {if(browser)await browser.close();if(server)await new Promise(resolve=>server.close(resolve));}
 })().catch(error=>{console.error(error);process.exitCode=1;});
