@@ -2,7 +2,7 @@
 import type { ProjectTracker } from "../lib/project-status";
 export const projectTracker: ProjectTracker = {
   schemaVersion: 1,
-  revision: 97,
+  revision: 98,
   updatedAt: "2026-12-08",
   scope:
     "Required first-release work. Optional future ideas are excluded from percentages.",
@@ -657,7 +657,7 @@ export const projectTracker: ProjectTracker = {
           status: "in_progress",
           evidence:
             "December 8: existing editor/service covers write/generate/edit/save, reopen/copy/share/delete, revision conflicts and uncertain retries. Security patch candidate 2d081a2 passed required CI 48212260167, including Chromium/WebKit, and independent review. Exact approved persistence SQL was then applied once as hosted ledger 20261209022811; owner-only forced RLS, grants, installed RPC bodies and unchanged security advisors verified. Application security updates and delete validation remain in open unmerged PR #117. Hosted behavioral writes, physical-phone/native-share and cross-device acceptance remain unverified; source-ledger reconciliation precedes any integration. Current receipt: docs/screen-handoffs/19-personal-alibis.md.",
-          next: "The exact owner-approved storage SQL was applied once as ledger 20261209022811 after CI/review passed on 2d081a2. Schema/RLS/grants/RPC bodies/advisors are verified. Reconcile canonical migration source before separately authorized integration; complete phone/cross-device/native copy/share acceptance only with named scope. No merge/deployment or hosted test-data writes occurred; see 19-personal-alibis.md.",
+          next: "Applied storage ledger 20261209022811 is reconciled to byte-identical canonical source; release policy adds only that verified migration and SQL tests assert the approved hash. Finish fresh PR #117 head validation/review, report readiness for the separate merge decision, then complete phone/cross-device/native-share acceptance with named scope. M3-5/M2 remain open; no database reapplication, merge/deployment or hosted data writes occurred. See 19-personal-alibis.md.",
           kind: "work",
         },
         {

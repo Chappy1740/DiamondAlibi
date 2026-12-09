@@ -1,5 +1,14 @@
 # Private saved alibis: proposed persistence
 
+**Canonical-source reconciliation:** The already-applied ledger version is now
+mirrored at `../migrations/20261209022811_personal_alibis.sql`, with the exact
+approved bytes/hash below. Its historical proposal-only header is retained for
+byte identity; the applied receipt is authoritative. The disposable SQL test
+executes that canonical file after checking its SHA-256 and proposal equality.
+The release policy includes only this verified addition to main's previous
+migration tree. No database operation was repeated. See the current PR #117
+receipt for final-head validation/review and readiness; no merge is authorized.
+
 ## Applied receipt — December 8, 2026 CT
 
 The exact SQL hash below was applied **once** to the named project after required

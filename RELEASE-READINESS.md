@@ -1,5 +1,24 @@
 # Release readiness and recovery
 
+## December 8 — PR #117 canonical migration-source reconciliation
+
+Owner requested completing reconciliation and validation/review, with no merge.
+The already-applied ledger `20261209022811/personal_alibis` now has canonical
+source `supabase/migrations/20261209022811_personal_alibis.sql`, byte-identical
+to the approved proposal/hash. Main's prior migration tree matched its policy;
+the only added migration is this file. The resulting reviewed-policy tree is
+`079ee039aaca264941bd6a1ab82cc58d135cfa4f`. No earlier migration, release-gate
+code or unrelated pending migration is changed. Disposable SQL now tests the
+canonical source and asserts its SHA-256 and proposal equality.
+
+Fresh read-only metadata confirms the single applied ledger entry and matching
+invoker RPC bodies/forced RLS. No database application or data write was repeated.
+[Current receipt](docs/screen-handoffs/19-personal-alibis.md#december-8--migration-source-reconciliation-for-pr-117).
+Final-head validation/review and source/base/mergeability checks belong in #117
+before reporting readiness. No merge/deployment is authorized in this step;
+M3-5, M2 and physical-phone/cross-device acceptance remain open. Earlier source
+reconciliation-pending statements below are historical.
+
 ## December 8 — private-alibi migration applied once
 
 Required CI [48212260167](https://github.com/Chappy1740/DiamondAlibi/actions/runs/48212260167)

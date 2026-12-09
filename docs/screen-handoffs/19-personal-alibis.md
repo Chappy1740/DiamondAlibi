@@ -1,5 +1,49 @@
 # 19 — Personal alibis: Screen handoff
 
+## December 8 — migration-source reconciliation for PR #117
+
+Owner authorized finishing source reconciliation, validation and review, then
+reporting readiness; **no merge is authorized**. Codex remains sole implementer
+on `codex/saved-alibis-readiness`. Recovery verified clean head
+`f151b15c0f23da527aef5e0675b0303eaf594664`, unchanged main
+`2877e584eebf6f2bdd44a2af380bfba9fc694494`, open PRs and the existing receipts.
+No overlapping PR implements private-alibi persistence; preserve other branches.
+The previously owner-reported `6.1 sol high` setting remains configuration
+evidence only; runtime model/effort and allowance UNKNOWN. This bounded source
+reconciliation uses existing tools/checks and no paid or new service operation.
+
+Fresh read-only live metadata confirms one `personal_alibis` ledger entry,
+`20261209022811`, forced RLS and matching invoker RPC bodies. This is recovery
+of an already-applied migration, not creation/application of a new migration.
+Canonical source is now
+`supabase/migrations/20261209022811_personal_alibis.sql`, copied byte-for-byte
+from the exact approved proposal (SHA-256
+`9e77612fecc7b1e81b5b0721837f7e741e9c002a8541bd78586af3a74d3a79cb`).
+The historical proposal-only comment is retained to preserve the exact bytes;
+this receipt and the observed ledger supersede that comment. The filename uses
+the observed ledger version; no timestamp was invented and no CLI operation or
+database application was repeated.
+
+Main's migration tree matched the previous policy
+`d87aa5d62059a61b20c87d05b9eb9596c49039bc`. Exactly one migration file is added;
+no earlier file changed and no unrelated pending migration is included. The
+reviewed policy now names the resulting tree
+`079ee039aaca264941bd6a1ab82cc58d135cfa4f`. Release-gate implementation and its
+failure cases are unchanged. The disposable alibi suite now executes canonical
+source and first checks its approved SHA-256 and equality with the proposal.
+No new dependency or alternative persistence code is needed.
+
+Local verification passed: typecheck, canonical-source SHA/equality and disposable
+ownership/retry/conflict/delete SQL, 33 release-gate tests, four tracker checks,
+npm audit (zero vulnerabilities), whitespace and Worker packaging. Final-head
+CI/review receipts are recorded in PR #117, so recording their results does not
+create another unreviewed source head.
+No merge/deployment, hosted data write, auth/access change, spending or migration
+reapplication is part of reconciliation. M3-5, M2 and phone/cross-device/native
+share acceptance remain open. Next: finish exact-head CI/independent review,
+confirm clean source/base/threads/mergeability, then report readiness for the
+owner's separate merge decision. Continue this chat; continuity GREEN.
+
 ## December 8 — approved migration applied and verified
 
 **Recovered for this scope.** Codex verified PR #117 remained on
