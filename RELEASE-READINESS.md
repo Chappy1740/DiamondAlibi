@@ -1,5 +1,20 @@
 # Release readiness and recovery
 
+### December 8 — private-alibi approval received; required audit fails
+
+Owner approved the exact SQL linked from PR #117 for the named project, after
+validation and review. Approval persists; application has not occurred. Fresh
+metadata still shows the alibi table/RPCs absent. Required validate run
+`48210306534` on `807cf483c5bc9f83e1844eaa5a8577beb0ae8e0c` failed the
+dependency-audit step. Local audit confirms ten inherited affected package
+entries (four high/six moderate); the unchanged dependencies require a separate
+bounded security repair decision. [Current approval, exact proposed patches and
+next action](docs/screen-handoffs/19-personal-alibis.md#december-8--exact-migration-approved-validation-blocked).
+PR #117 is ready for independent review, which remains unverified. No audit,
+review, migration fingerprint or release gate was bypassed; no live write or
+deployment occurred. Prior local functional passes remain valid within their
+stated scope, and do not constitute full CI approval.
+
 ## December 8, 2026 — dashboard and saved-alibi recovery
 
 Main `2877e584eebf6f2bdd44a2af380bfba9fc694494` already contains the requested

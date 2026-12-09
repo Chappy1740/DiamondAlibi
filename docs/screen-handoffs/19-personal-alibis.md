@@ -1,5 +1,38 @@
 # 19 — Personal alibis: Screen handoff
 
+### December 8 — exact migration approved; validation blocked
+
+The owner replied **"I approve"** to applying the exact private-alibi SQL
+(SHA-256 `9e77612fecc7b1e81b5b0721837f7e741e9c002a8541bd78586af3a74d3a79cb`)
+to project `twfyeoywjexxnhnluomv` **after validation and review**. This approval
+persists for that exact application; do not ask for it again. It does not approve
+unrelated dependency upgrades, another migration, hosted account creation or
+test writes, authentication/access changes, or merging a different PR.
+
+PR #117 was marked ready for the existing independent-review workflow; review
+is still unverified. Its `807cf483c5bc9f83e1844eaa5a8577beb0ae8e0c` validation
+failed the required `npm audit --audit-level=moderate` check in run
+`48210306534`. Fresh local audit confirms ten affected package entries (four
+high, six moderate), inherited from unchanged main dependencies. Known affected
+packages include Next, glob/minimatch, Terser and ws through the build tooling.
+Downstream validation success cannot override the failed required audit.
+The live table/RPCs were rechecked absent and no migration was applied. The
+security-advisor baseline contains fourteen existing INFO RLS/no-policy notices
+for other service/private tables, with no warning/error finding returned.
+
+Concrete proposed remediation, NOT implemented or authorized: Next 16.4.1 →
+16.4.5; existing glob override 14.0.2 → 14.0.6 and minimatch 11.0.1 → 11.0.8;
+pin Terser 5.51.3 and ws 8.23.0 as transitive overrides; regenerate the lockfile,
+audit, typecheck, run focused/full required checks and Worker build, then verify
+fresh exact-head CI and independent review. These published patch versions and
+Node 24-compatible engine/React peer constraints were inspected read-only.
+License metadata: Next/ws MIT, glob/minimatch BlueOak-1.0.0, Terser BSD-2-Clause.
+Retain all bundled licenses and existing adapter/release gates. Full compatibility
+and a clean audit must be verified after the scoped update; they are not claimed.
+
+Next blocking decision is authority for this bounded security dependency repair,
+not reapproval of the alibi migration. No live database or deployed version changed.
+
 ## December 8, 2026 — recovered dashboard and private-save scope
 
 **Partially recovered; local verification complete, live persistence approval

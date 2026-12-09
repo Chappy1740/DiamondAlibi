@@ -2,7 +2,7 @@
 import type { ProjectTracker } from "../lib/project-status";
 export const projectTracker: ProjectTracker = {
   schemaVersion: 1,
-  revision: 94,
+  revision: 95,
   updatedAt: "2026-12-08",
   scope:
     "Required first-release work. Optional future ideas are excluded from percentages.",
@@ -666,8 +666,8 @@ export const projectTracker: ProjectTracker = {
           title: "Approve private alibi persistence and security scope",
           status: "blocked",
           evidence:
-            "Proposal specifies account-only RLS and explicit grants, invoker RPCs, no team/game links, ownership immutability, revision checks, deletion semantics and provider backup/privacy limits. Community features remain deferred.",
-          next: "Review supabase/proposals/personal_alibis.sql and README.md plus disposable test results before authorizing the exact live migration.",
+            "December 8: owner approved the exact account-private SQL in PR #117 after validation/review. Approval persists, but application remains blocked by the required inherited dependency-audit failure and pending independent review. Fresh metadata confirms the table/RPCs are absent; no migration applied. Exact hash, approval and concrete security-patch proposal are in docs/screen-handoffs/19-personal-alibis.md. Community features remain deferred.",
+          next: "Obtain scoped security-dependency repair authority, pass required validation and independent review, then apply the already-approved exact alibi migration once and verify RLS/grants/advisors. Do not request the same migration approval again; hosted synthetic-account writes need their named scope.",
           kind: "decision",
         },
       ],

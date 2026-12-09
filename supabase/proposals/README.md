@@ -1,5 +1,13 @@
 # Private saved alibis: proposed persistence
 
+**December 8 approval update:** The owner approved applying the exact SQL hash
+below to the named project after validation and review. Approval is retained;
+do not ask for it again. The migration remains unapplied because PR #117's
+required dependency audit failed and independent review remains unverified.
+The [current receipt](../../docs/screen-handoffs/19-personal-alibis.md#december-8--exact-migration-approved-validation-blocked)
+records the concrete separate dependency-repair decision and preserved scope.
+Earlier approval-pending statements below are superseded only for that exact SQL.
+
 ## December 8, 2026 — current review target
 
 Main was freshly verified as `2877e584eebf6f2bdd44a2af380bfba9fc694494`
