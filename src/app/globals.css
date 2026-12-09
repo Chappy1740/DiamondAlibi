@@ -1856,6 +1856,7 @@ blockquote {
 .alibi-saved > span { color: var(--muted); font-size: 12px; }
 .alibi-saved p { overflow-wrap: anywhere; white-space: pre-wrap; }
 .alibi-editor blockquote { overflow-wrap: anywhere; white-space: pre-wrap; }
+.alibi-editor h2 { overflow-wrap: anywhere; scroll-margin-top: 20px; }
 .team-scorebook > details { min-width: 0; }
 .team-scorebook > details > summary { font-weight: 700; }
 .batting-outcomes { display: grid; gap: 8px; margin: 6px 0 12px; min-width: 0; }
