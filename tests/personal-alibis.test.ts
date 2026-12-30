@@ -60,3 +60,12 @@ test("delete uses ID and expected revision with no submitted account identity", 
   assert.equal((await personalAlibiCommand(client,{action:"delete",id,revision:1})).status,"deleted");
   assert.deepEqual(calls[0],{name:"da_delete_personal_alibi",args:{p_id:id,p_expected:1}});
 });
+test("delete requires a saved revision before calling the database", async () => {
+  const {client,calls} = fixture();
+  for (const revision of [0, -1, 1.5, 2147483648]) {
+    assert.equal((await personalAlibiCommand(client,{action:"delete",id,revision})).status,"invalid");
+  }
+  assert.equal(calls.length,0);
+  client.rpc = async () => ({data:{status:"deleted"},error:null});
+  assert.equal((await personalAlibiCommand(client,{action:"delete",id,revision:2147483647})).status,"deleted");
+});

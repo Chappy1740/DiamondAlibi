@@ -2,8 +2,8 @@
 import type { ProjectTracker } from "../lib/project-status";
 export const projectTracker: ProjectTracker = {
   schemaVersion: 1,
-  revision: 93,
-  updatedAt: "2026-11-13",
+  revision: 99,
+  updatedAt: "2026-12-09",
   scope:
     "Required first-release work. Optional future ideas are excluded from percentages.",
   release: {
@@ -656,18 +656,18 @@ export const projectTracker: ProjectTracker = {
           title: "Write, generate, edit and privately save personal alibis",
           status: "in_progress",
           evidence:
-            "Editor and session-verified service implement write/generate/edit/save, reopen/copy/share/edit/delete, revision conflicts and uncertain-save retries. New account-owned persistence SQL passed disposable owner/nonowner/anonymous/forged-owner/retry/conflict/delete/cascade tests in GitHub validation; React editor save/reopen/edit/copy/share/delete tests passed with synthetic transport. No live alibi table exists and no proposal has been applied. Saving stays disabled until setup is available.",
-          next: "Approve the exact reviewed persistence proposal before live application, verify live grants/RLS/advisors with isolated synthetic accounts, and complete cross-device saving/deletion and phone copy/share acceptance.",
+            "December 9: #117 merged as 23d5eb825781320dbeea34f398c54cc945cbd0c8; its completion receipt records release. Fresh read-only checks confirmed one applied migration 20261209022811 with exact approved SQL hash, forced owner-only RLS, grants, RPC bodies and unchanged advisors. Owner reports iPhone save/reload and edit/reload persistence with one copy; screenshots match. Prior Cancel-button acceptance was overstated: the released editor had no explicit Cancel editing button. On codex/alibi-edit-feedback, the requested named editor reveal/focus, Save changes and command-free Cancel editing/focus return are implemented and tested locally in Chromium/WebKit at 320–1440px. Typecheck and seven service tests pass. Uncommitted; independent review, exact-lockfile CI and new-UI iPhone acceptance pending. Cross-device/native Copy/Share remain open. Current receipt: docs/screen-handoffs/19-personal-alibis.md.",
+          next: "Owner approved committing/pushing the six prepared files and opening a review PR, explicitly excluding merge/deployment. Publish the candidate and verify exact-head CI/review before any separately authorized release and owner iPhone retest. Preserve saved data; no migration reapplication, hosted writes, auth/access changes or spending. M3-5/M2 remain open.",
           kind: "work",
         },
         {
           id: "M4-30",
           group: "M4.5 Social/integration",
           title: "Approve private alibi persistence and security scope",
-          status: "blocked",
+          status: "done",
           evidence:
-            "Proposal specifies account-only RLS and explicit grants, invoker RPCs, no team/game links, ownership immutability, revision checks, deletion semantics and provider backup/privacy limits. Community features remain deferred.",
-          next: "Review supabase/proposals/personal_alibis.sql and README.md plus disposable test results before authorizing the exact live migration.",
+            "December 8: owner approved exact account-private SQL and scoped security updates in PR #117. Required CI 48212260167 and independent review passed on 2d081a2. Applied once through MCP as ledger 20261209022811/personal_alibis; installed RPC bodies match the approved source, forced owner-only RLS/column and function grants/constraints/indexes verified, security advisors unchanged. See docs/screen-handoffs/19-personal-alibis.md for exact hashes and receipt. This closes the approval decision, not M4-29 phone/cross-device acceptance. No merge/deployment or hosted test-data writes occurred; community features remain deferred.",
+          next: "",
           kind: "decision",
         },
       ],

@@ -25,7 +25,7 @@ export async function personalAlibiCommand(client: AlibiClient, input: unknown):
   const save = r.action === "save";
   const allowed = save ? ["action", "id", "commandId", "revision", "title", "body", "category"] : ["action", "id", "revision"];
   if ((!save && r.action !== "delete") || Object.keys(r).some((key) => !allowed.includes(key)) ||
-    typeof r.id !== "string" || !uuid.test(r.id) || !Number.isSafeInteger(r.revision) || Number(r.revision) < 0 || Number(r.revision) >= 2147483647 ||
+    typeof r.id !== "string" || !uuid.test(r.id) || !Number.isSafeInteger(r.revision) || Number(r.revision) < (save ? 0 : 1) || Number(r.revision) > (save ? 2147483646 : 2147483647) ||
     (save && (typeof r.commandId !== "string" || !uuid.test(r.commandId) || typeof r.title !== "string" || r.title.trim().length > 80 ||
       typeof r.body !== "string" || !r.body.trim() || r.body.length > 4000 || !ALIBI_CATEGORIES.includes(r.category as AlibiCategory)))) return { status: "invalid" };
   try {

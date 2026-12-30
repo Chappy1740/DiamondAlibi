@@ -2,6 +2,7 @@
 const { PGlite } = require("@electric-sql/pglite");
 const fs = require("node:fs");
 const assert = require("node:assert/strict");
+const { createHash } = require("node:crypto");
 const id = (n) => `00000000-0000-4000-8000-${String(n).padStart(12, "0")}`;
 (async () => {
   const db = new PGlite();
@@ -11,7 +12,12 @@ const id = (n) => `00000000-0000-4000-8000-${String(n).padStart(12, "0")}`;
       create function auth.uid() returns uuid language sql stable as $$select nullif(current_setting('request.jwt.claim.sub',true),'')::uuid$$;
       grant usage on schema auth to authenticated;
       insert into auth.users values ('${id(1)}'),('${id(2)}');`);
-    await db.exec(fs.readFileSync("supabase/proposals/personal_alibis.sql", "utf8"));
+    // Reconcile the already-applied ledger version; never silently edit its SQL.
+    const canonical = fs.readFileSync("supabase/migrations/20261209022811_personal_alibis.sql", "utf8");
+    assert.equal(canonical, fs.readFileSync("supabase/proposals/personal_alibis.sql", "utf8"));
+    assert.equal(createHash("sha256").update(canonical).digest("hex"),
+      "9e77612fecc7b1e81b5b0721837f7e741e9c002a8541bd78586af3a74d3a79cb");
+    await db.exec(canonical);
     const actor = async (user) => { await db.exec("reset role; set role authenticated"); await db.query("select set_config('request.jwt.claim.sub',$1,false)",[user]); };
     const save = async (entry, command, revision, body = "Synthetic alibi") => (await db.query("select public.da_save_personal_alibi($1,$2,$3,'Synthetic title',$4,'Bad Plays') as r",[entry,command,revision,body])).rows[0].r;
     const remove = async (entry,revision) => (await db.query("select public.da_delete_personal_alibi($1,$2) as r",[entry,revision])).rows[0].r;
