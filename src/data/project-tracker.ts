@@ -2,8 +2,8 @@
 import type { ProjectTracker } from "../lib/project-status";
 export const projectTracker: ProjectTracker = {
   schemaVersion: 1,
-  revision: 98,
-  updatedAt: "2026-12-08",
+  revision: 99,
+  updatedAt: "2026-12-09",
   scope:
     "Required first-release work. Optional future ideas are excluded from percentages.",
   release: {
@@ -656,8 +656,8 @@ export const projectTracker: ProjectTracker = {
           title: "Write, generate, edit and privately save personal alibis",
           status: "in_progress",
           evidence:
-            "December 8: existing editor/service covers write/generate/edit/save, reopen/copy/share/delete, revision conflicts and uncertain retries. Security patch candidate 2d081a2 passed required CI 48212260167, including Chromium/WebKit, and independent review. Exact approved persistence SQL was then applied once as hosted ledger 20261209022811; owner-only forced RLS, grants, installed RPC bodies and unchanged security advisors verified. Application security updates and delete validation remain in open unmerged PR #117. Hosted behavioral writes, physical-phone/native-share and cross-device acceptance remain unverified; source-ledger reconciliation precedes any integration. Current receipt: docs/screen-handoffs/19-personal-alibis.md.",
-          next: "Applied storage ledger 20261209022811 is reconciled to byte-identical canonical source; release policy adds only that verified migration and SQL tests assert the approved hash. Finish fresh PR #117 head validation/review, report readiness for the separate merge decision, then complete phone/cross-device/native-share acceptance with named scope. M3-5/M2 remain open; no database reapplication, merge/deployment or hosted data writes occurred. See 19-personal-alibis.md.",
+            "December 9: #117 merged as 23d5eb825781320dbeea34f398c54cc945cbd0c8; its completion receipt records release. Fresh read-only checks confirmed one applied migration 20261209022811 with exact approved SQL hash, forced owner-only RLS, grants, RPC bodies and unchanged advisors. Owner reports iPhone save/reload and edit/reload persistence with one copy; screenshots match. Prior Cancel-button acceptance was overstated: the released editor had no explicit Cancel editing button. On codex/alibi-edit-feedback, the requested named editor reveal/focus, Save changes and command-free Cancel editing/focus return are implemented and tested locally in Chromium/WebKit at 320–1440px. Typecheck and seven service tests pass. Uncommitted; independent review, exact-lockfile CI and new-UI iPhone acceptance pending. Cross-device/native Copy/Share remain open. Current receipt: docs/screen-handoffs/19-personal-alibis.md.",
+          next: "Owner approved committing/pushing the six prepared files and opening a review PR, explicitly excluding merge/deployment. Publish the candidate and verify exact-head CI/review before any separately authorized release and owner iPhone retest. Preserve saved data; no migration reapplication, hosted writes, auth/access changes or spending. M3-5/M2 remain open.",
           kind: "work",
         },
         {

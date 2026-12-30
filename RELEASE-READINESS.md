@@ -1,5 +1,26 @@
 # Release readiness and recovery
 
+## December 9 — alibi editing feedback review candidate
+
+Owner's iPhone check confirms save/reload and edit/reload persistence on the
+released #117 version. The unclear edit transition is corrected locally on
+`codex/alibi-edit-feedback`, based on main
+`23d5eb825781320dbeea34f398c54cc945cbd0c8`: saved-card activation brings the
+named editor into view with focus, **Save changes**, and **Cancel editing**.
+Cancel discards the draft without a command and returns focus to its saved card.
+Typecheck, seven service tests and Chromium/WebKit synthetic workflows pass,
+including 320–1440px reveal/focus/cancel and existing conflict/retry checks.
+Dependencies/browsers were reused; no exact-lockfile build/audit is claimed.
+[Current scope, phone evidence, correction and limits](docs/screen-handoffs/19-personal-alibis.md#december-9--iphone-editing-feedback-correction-review-pr-only).
+
+Owner approved committing/pushing these six files and opening a review PR,
+explicitly excluding merge/deployment. Exact published head and validation
+readbacks belong in the task PR. Independent review, full CI, merge/deploy
+and acceptance of this new UI remain pending. No hosted write,
+SQL/auth/access change, spending or milestone closure. M3-5, M2, cross-device
+and native Copy/Share acceptance stay open. Prior #117 readiness statements
+below are historical; its PR completion receipt records its later merge/release.
+
 ## December 8 — PR #117 canonical migration-source reconciliation
 
 Owner requested completing reconciliation and validation/review, with no merge.

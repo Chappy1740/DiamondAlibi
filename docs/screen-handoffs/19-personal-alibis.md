@@ -1,5 +1,64 @@
 # 19 — Personal alibis: Screen handoff
 
+## December 9 — iPhone editing feedback correction (review PR only)
+
+Owner requested: "fix it so it takes me to the editor, clearly shows which
+alibi I'm editing, and has Save changes and Cancel editing buttons."
+Codex is the sole implementer on `codex/alibi-edit-feedback`, isolated from
+verified current main `23d5eb825781320dbeea34f398c54cc945cbd0c8` (merged #117).
+The original dirty desktop main and all other worktrees are preserved. Open
+PRs #93/#95/#102/#104/#111/#115/#116 contain no competing alibi-editor task;
+shared stylesheet/status-file changes still need checking before integration.
+
+The saved-card action now scrolls to and focuses a heading identifying the
+saved alibi (including an untitled fallback). The heading retains the saved
+identity during an unsaved rename. Existing saves show **Save changes**;
+**Cancel editing** discards the draft, exits editing and returns focus to its
+saved card without sending a save/delete. New alibis keep **Save alibi**.
+Existing save/revision/conflict/retry/privacy services are reused unchanged;
+no new library, provider, SQL, auth or scoring change is needed.
+
+Owner phone evidence on the existing released version: setup-unavailable notice
+cleared; one saved copy survived Safari reload with unchanged title/body;
+an edited sentence survived reload, with screenshots matching editor/list.
+Leaving without saving retained the saved text. The earlier assistant claim
+of a Cancel-button pass was incorrect: the released editor had no explicit
+Cancel editing button. These reports do not accept this new local correction,
+cross-device behavior, native Copy/Share, or deletion.
+
+Codex local verification on Windows passed typecheck (`--incremental false`),
+seven personal-alibi service tests, four tracker checks, and the extended existing workflow in
+Chromium and WebKit. Synthetic loopback transport only: tests cover editor
+visibility/focus, named/untitled identity, Save changes, cancel with unchanged
+records/revisions and zero commands, keyboard reopening and 320–1440px layout,
+plus existing stale-edit conflict, uncertain retry, Copy/Share/delete and
+competition-navigation regressions. WebKit automation is not physical iPhone
+acceptance. Initial typecheck could not write its incremental cache; disabling
+the cache passed without changing compiler checks. Installed dependencies and
+browsers were reused; the original installation predates #117's dependency
+patches, so no exact-lockfile full build or audit is claimed.
+
+Model/cost evidence (December 9 CT): current chat metadata configures
+`gpt-6.1-sol` / `high` (Configuration observed); runtime identity/effort UNKNOWN.
+Usage tool reports ordinary usage allowed, 18% consumed / 82% remaining in its
+weekly window. No credits, paid service, model switch or delegated agent was
+invoked. Pinned policies remain unchanged; newer central PM v3.4 was observed
+but is not adopted into this product by this correction.
+
+Owner's publication approval: "Yes, I approve committing and pushing the six
+files and opening a review PR. No merge or deployment yet." This authorizes
+only the prepared six-file correction and its review PR. Codex will publish
+this task branch as a draft; exact committed head, CI and review readbacks
+belong in that PR's completion receipt without creating a new source head.
+Stage at this source snapshot: implemented and tested locally; publication
+authorized, independent review and exact-lockfile CI pending. No hosted data
+write or migration reapplication occurred. M3-5, M2 and M4-29 remain open.
+Rollback: remove only this isolated UI/test/receipt diff; retain saved data.
+Next: commit/push the six files, open the draft review PR and verify exact-head
+CI/review state. Merge/deployment remain on hold pending separate authorization.
+Continue this chat; continuity GREEN for scoped publication, release held.
+No new chat required.
+
 ## December 8 — migration-source reconciliation for PR #117
 
 Owner authorized finishing source reconciliation, validation and review, then
